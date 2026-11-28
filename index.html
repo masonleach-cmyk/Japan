@@ -1790,6 +1790,17 @@ function snowBytes(){const s=atob(SNOW_B64),bin=new Uint8Array(s.length);for(let
 /* how often (0–1) the ground under a map point was snowy, blended between neighbouring cells */
 function snowAt(S,wx,wy,cx,sc){const fx=(wx/cx+129-S.LON0)/S.STEP-.5,fy=(S.LAT0-46+wy/sc)/S.STEP-.5,x0=Math.floor(fx),y0=Math.floor(fy),tx=fx-x0,ty=fy-y0;
   let v=0;for(let dy=0;dy<2;dy++)for(let dx=0;dx<2;dx++){const X=x0+dx,Y=y0+dy;if(X<0||Y<0||X>=S.W||Y>=S.H)continue;v+=(dx?tx:1-tx)*(dy?ty:1-ty)*S.q[Y*S.W+X]}return v/255}
+/* the land-cover grid as a GPU texture (one byte a cell, ~16 MB), only needed by day for the ground under the dots;
+   unpacked on this page the first time day mode draws */
+const LCG={st:0,q:null,tex:null};
+function lcGround(gl){if(LCG.tex)return LCG.tex;
+  if(LCG.st===0&&POPREAL){LCG.st=1;lcDecode(lcBytes(),LCM).then(L=>{LCG.q=L.q;LCG.st=2;invalidate()}).catch(e=>{console.warn("land cover ground:",e);LCG.st=-1})}
+  if(LCG.st===2&&LCG.q){const t=gl.createTexture();gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,LCM.W,LCM.H,0,gl.RED,gl.UNSIGNED_BYTE,LCG.q);gl.pixelStorei(gl.UNPACK_ALIGNMENT,4);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.activeTexture(gl.TEXTURE0);
+    LCG.tex=t;LCG.q=null;LCG.st=0;return t}
+  return null}
 function lcBytes(){const s=atob(LC_B64),bin=new Uint8Array(s.length);for(let i=0;i<s.length;i++)bin[i]=s.charCodeAt(i);return bin}
 async function lcDecode(bin,M){const q=new Uint8Array(await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream("deflate"))).arrayBuffer());
   if(q.length!==M.W*M.H)throw new Error("bad land cover grid");return{W:M.W,H:M.H,LON0:M.LON0,LAT0:M.LAT0,STEP:M.STEP,q}}
@@ -1979,10 +1990,9 @@ function glOff(){GLON=false;app.classList.remove("gl3");dropStale();TL.forEach(t
 /* every dot carries two looks: its own (this tile's detail) and its parent tile's (one level coarser), blended by zoom.
    Ground dots (colour 16+) keep their slope in the size byte; lights and glows keep their radius (tile px ×32). */
 const DOTCOM=`uniform float uEx,uSl,uGrl,uGp,uGk,uGs;
-/* by day the ground dots grow until they touch (uGk; the sea, on every other point, uGs), so the land reads as one surface */
-float rad(float rb,int ci){if(uGp>.5||ci<16)return rb*(1./32.);if(ci>=140)return uGrl*.6*max(uGs,1.);float s=rb*(1.2/255.);
+float rad(float rb,int ci){if(uGp>.5||ci<16)return rb*(1./32.);if(ci>=140)return uGrl*.6;float s=rb*(1.2/255.);
  /* on a steep, exaggerated face the dots spread apart as the view tips over, so they grow to close the gaps */
- return (ci==17||ci==18?uGrl*.83:uGrl)*mix(1.,min(2.2,sqrt(1.+s*s*uEx*uEx)),uSl)*max(uGk,1.);}`;
+ return (ci==17||ci==18?uGrl*.83:uGrl)*mix(1.,min(2.2,sqrt(1.+s*s*uEx*uEx)),uSl);}`;
 const DOTFX=`
 /* autumn colour and parks, worked out once per dot. The leaf grid holds each spot's sea-level peak (maple in r,
    ginkgo in g, half-days since Sep 1); the dot's own height brings it forward. vX is a colour laid over the dot
@@ -2015,9 +2025,9 @@ const GLSL={
 layout(location=0) in vec2 aP;layout(location=2) in float aH;layout(location=3) in float aR;layout(location=4) in float aC;
 layout(location=5) in float aRp;layout(location=6) in float aCp;layout(location=7) in float aBp;layout(location=8) in float aJ;
 uniform vec2 uO;uniform mat2 uM;uniform float uLift,uDpr,uLd,uZ,uTf,uBt,uPs,uPm;uniform vec2 uRes;uniform vec4 uClip;
-flat out int vC;flat out int vCp;out float vA;out float vT;out float vHf;out float vR;uniform vec3 uWo;
+flat out int vC;flat out int vCp;out float vA;out float vT;out float vHf;out float vR;flat out float vKo;uniform vec3 uWo;
 ${DOTCOM}${DOTFX}
-void main(){vec2 p=aP*(1./128.);int ci=int(aC+.5),cp=int(aCp+.5);vC=ci;vCp=cp;vT=1.;vX=vec4(0.);vMul=1.;float aB=mod(aBp,16.);
+void main(){vec2 p=aP*(1./128.);int ci=int(aC+.5),cp=int(aCp+.5);vC=ci;vCp=cp;vT=1.;vKo=1.;vX=vec4(0.);vMul=1.;float aB=mod(aBp,16.);
  if(p.x<uClip.x||p.y<uClip.y||p.x>=uClip.z||p.y>=uClip.w){vA=0.;vHf=1.;vR=1.;gl_PointSize=0.;gl_Position=vec4(-2.,-2.,0.,1.);return;}
  fx(uWo.xy+p*uWo.z,ci,cp,aH,floor(aBp/16.),aJ);
  float Ld=uLd,zc=clamp(floor(Ld+.5),0.,10.),gc=zc<.5?1.:smoothstep(-.45,.45,Ld-zc),gv=aB<.5?1.:smoothstep(-.45,.45,Ld-aB);
@@ -2026,10 +2036,11 @@ void main(){vec2 p=aP*(1./128.);int ci=int(aC+.5),cp=int(aCp+.5);vC=ci;vCp=cp;vT
  float t=(uZ<.5?1.:smoothstep(-.5,.5,Ld-uZ))*uTf;vT=t;
  /* radius in this tile's px: sized to the finest grid that is (partly) grown at this zoom, so ink stays even */
  float r=mix(rad(aRp,cp),rad(aR,ci),t)*exp2(uZ-zc+1.)/sqrt(1.+3.*gc*gc)*gv*gE;
- vec2 sc=vec2(length(uM[0]),length(uM[1]));float rd=r*min(sc.x,sc.y)*uDpr;if(rd<.6){al*=rd*rd/.36;r=.6/(uDpr*min(sc.x,sc.y));}
+ vec2 sc=vec2(length(uM[0]),length(uM[1]));float kr=uGp<.5&&ci>=16?(ci>=140?max(uGs,1.):max(uGk,1.)):1.,rd=r*kr*min(sc.x,sc.y)*uDpr;if(rd<.6){al*=rd*rd/.36;r=.6/(uDpr*kr*min(sc.x,sc.y));}
  vA=al;vR=r;
  /* the dot's ellipse on screen fits in a square of half-size hf (plus room for a ¾-pixel anti-aliased edge) */
- float hf=r*max(length(vec2(uM[0][0],uM[1][0])),length(vec2(uM[0][1],uM[1][1])))+.75/uDpr;vHf=hf;gl_PointSize=min(2.*hf*uDpr*uPs,uPm);
+ float ko=uGp<.5&&ci>=16?(ci>=140?max(uGs,1.):max(uGk,1.)):1.;vKo=ko;   /* by day: the ring around each ground dot */
+ float hf=r*ko*max(length(vec2(uM[0][0],uM[1][0])),length(vec2(uM[0][1],uM[1][1])))+.75/uDpr;vHf=hf;gl_PointSize=min(2.*hf*uDpr*uPs,uPm);
  vec2 sp=uO+uM*p-vec2(0.,aH*uLift);
  gl_Position=vec4(sp.x/uRes.x*2.-1.,1.-sp.y/uRes.y*2.,0.,1.);}`,
  fullV:`#version 300 es
@@ -2056,12 +2067,12 @@ void main(){vec2 w=uW0+uWM*(vec2(gl_FragCoord.x,uH-gl_FragCoord.y)/uDpr);float c
  dotV3:`#version 300 es
 layout(location=0) in vec2 aP;layout(location=2) in float aH;layout(location=3) in float aR;layout(location=4) in float aC;
 layout(location=5) in float aRp;layout(location=6) in float aCp;layout(location=7) in float aBp;layout(location=8) in float aJ;
-uniform mat4 uVP;uniform vec3 uO,uE;uniform float uZs,uDpr,uF,uNear,uBias,uZa,uZb,uJit,uD,uKd,uLb,uZ,uTf,uBt,uSP,uPs,uPm;uniform vec2 uRes;uniform vec4 uClip;uniform vec3 uFog;uniform vec4 uCity;uniform float uCA,uCOn,uNTon,uNTl,uDay;uniform vec3 uHzD;uniform vec4 uCT[24];uniform int uCN;uniform sampler2D uCM,uNT;uniform int uCMode,uPk;uniform vec4 uCMB,uNTB;
-flat out int vC;flat out int vCp;out float vA;out float vT;out float vHf;out float vR;
+uniform mat4 uVP;uniform vec3 uO,uE;uniform float uZs,uDpr,uF,uNear,uBias,uZa,uZb,uJit,uD,uKd,uLb,uZ,uTf,uBt,uSP,uPs,uPm;uniform vec2 uRes;uniform vec4 uClip;uniform vec3 uFog;uniform vec4 uCity;uniform float uCA,uCOn,uNTon,uNTl,uDay,uHMon;uniform vec3 uHzD;uniform sampler2D uHM;uniform vec4 uCT[24];uniform int uCN;uniform sampler2D uCM,uNT;uniform int uCMode,uPk;uniform vec4 uCMB,uNTB;
+flat out int vC;flat out int vCp;out float vA;out float vT;out float vHf;out float vR;flat out float vKo;
 ${DOTCOM}${DOTFX}
-void main(){vec2 p=aP*(1./128.);int ci=int(aC+.5),cp=int(aCp+.5);vC=ci;vCp=cp;vT=1.;vX=vec4(0.);vMul=1.;float aB=mod(aBp,16.);
+void main(){vec2 p=aP*(1./128.);int ci=int(aC+.5),cp=int(aCp+.5);vC=ci;vCp=cp;vT=1.;vKo=1.;vX=vec4(0.);vMul=1.;float aB=mod(aBp,16.);
  if(p.x<uClip.x||p.y<uClip.y||p.x>=uClip.z||p.y>=uClip.w){vA=0.;vHf=1.;vR=1.;gl_PointSize=0.;gl_Position=vec4(-2.,-2.,0.,1.);return;}
- vec3 w=vec3(uO.xy+p*uO.z,aH*uZs);fx(w.xy,ci,cp,aH,floor(aBp/16.),aJ);
+ float rg=0.;vec3 w=vec3(uO.xy+p*uO.z,aH*uZs);fx(w.xy,ci,cp,aH,floor(aBp/16.),aJ);
  /* the detail this dot's own spot wants (the same rule that picks the tiles): every dot grows in and every colour
     blends by its own distance, so there are no tile edges or level steps to see */
  float ds=length(w-uE),dl=max(uD+(ds-uD)*uKd,1e-4),gt=uKd>0.?pow(sqrt(clamp((uE.z-w.z*.5)/dl,.2,1.)),uKd):1.;
@@ -2075,8 +2086,10 @@ void main(){vec2 p=aP*(1./128.);int ci=int(aC+.5),cp=int(aCp+.5);vC=ci;vCp=cp;vT
  vec4 c=uVP*vec4(w,1.);
  if(c.w<uNear){vA=0.;vHf=1.;vR=1.;gl_PointSize=0.;gl_Position=vec4(-2.,-2.,0.,1.);return;}
  float r=mix(rad(aRp,cp),rad(aR,ci),t)*gE,Lr=log2(uF/(c.w*.25));
- float rp=min(r*exp2(Lr-zc+1.)/sqrt(1.+3.*gc*gc),r*2.6)*gv,rd=rp*uDpr;
- if(rd<.6){al*=rd*rd/.36;rp=.6/uDpr;}
+ float rpu=r*exp2(Lr-zc+1.)/sqrt(1.+3.*gc*gc)*gv,rp=min(rpu,r*2.6*gv),rd=rp*uDpr,kr=uGp<.5&&ci>=16?(ci>=140?max(uGs,1.):max(uGk,1.)):1.;
+ /* the ring is sized from the dot spacing (rpu, which keeps growing as you zoom past the finest dots), not the dot */
+ float ro=max(rpu*kr,rp);
+ if(ro*uDpr<.6){if(uDay<.5)al*=ro*uDpr*ro*uDpr/.36;float k=.6/(uDpr*ro);rp*=k;ro*=k;}   /* tiny dots: at night they fade; by day they stay solid */
  /* lights as seen from orbit: in quiet places only some dots are lit, the rest stay dark, so suburbs and valleys read
     as scattered specks; the busier the place, the more of its dots are lit (all of them in the cores) */
  if(ci<16&&uGp<.5&&fract((aJ+.5)*.7548+fract(w.x*13.7+w.y*29.3)*.5)>.22+.78*float(ci)/15.)al*=.1;
@@ -2086,7 +2099,16 @@ void main(){vec2 p=aP*(1./128.);int ci=int(aC+.5),cp=int(aCp+.5);vC=ci;vCp=cp;vT
     dimming as a sheet. Zooming out, the city hands back to the dots as a plain crossfade (uCA) */
  if(uCOn>0.){float ce=min(min(w.x-uCity.x,uCity.z-w.x),min(w.y-uCity.y,uCity.w-w.y)),cv=0.;
   if(ce>0.&&uCMode==1){vec4 mk=textureLod(uCM,(w.xy-uCMB.xy)/(uCMB.zw-uCMB.xy),0.);int pk=int(mk.g*255.+.5);
-   if(pk<31&&((uPk>>pk)&1)==1){cv=smoothstep(.22,.88,mk.r);}}
+   if(pk<31&&((uPk>>pk)&1)==1){cv=smoothstep(.22,.88,mk.r);rg=smoothstep(.1,.62,mk.r)*uCA;   /* rg: how much street-level ground lies under this dot (no ring needed there) */
+    /* once the city's buildings are counted (cityNightBake), the real house mask decides instead: no dots where there
+       are houses within ~100 m, dots everywhere else (parks, forest, river banks). Each dot reads the mask at its own
+       size, so a far-off dot standing for half houses, half forest is half city, half land. While the street-level
+       ground still shows it reads it as finely as the ground does; the open spaces keep that ground under their dots */
+    if(uHMon>.5){float hl=log2(max(uSP/(.25*exp2(Ld))/uNTl,1.))*(1.-uCA),hv=textureLod(uHM,(w.xy-uNTB.xy)/(uNTB.zw-uNTB.xy),hl).r,e=smoothstep(.02,.2,mk.r);if(uGp<.5)cv=e*smoothstep(.3,.6,hv);   /* glows keep the broad mask: no halos in the open spaces */
+     /* the open spaces left inside the city (temple grounds, river banks, plazas) are mostly "towns" on the land-cover
+        map; their dots take the colour of the city's own ground there instead: green grounds, the river, paving */
+     /* population lights there (the 1 km grid smears them over the grounds) become plain ground dots too */
+     if(uGp<.5&&(ci<17||(ci>=19&&ci<23))){vec4 gd=textureLod(uNT,(w.xy-uNTB.xy)/(uNTB.zw-uNTB.xy),hl);vX=vec4(gd.rgb,e*(1.-cv));}}}}
   else if(ce>0.){bool cov=false;for(int i=0;i<24;i++){if(i>=uCN)break;vec4 b=uCT[i];if(w.x>=b.x&&w.x<=b.z&&w.y>=b.y&&w.y<=b.w){cov=true;break;}}if(cov)cv=smoothstep(.05,.6,ce);}
   /* zoomed out, the dots over a 3D city take the colour of the city itself seen from far off: its own street-level
      ground (navy streets, dark green parks, the river), its roofs and the warm light of its streets and windows, baked
@@ -2103,23 +2125,29 @@ void main(){vec2 p=aP*(1./128.);int ci=int(aC+.5),cp=int(aCp+.5);vC=ci;vCp=cp;vT
    float q=cv*uNTon;vX=vec4(nc,q);
    if(uGp>.5)al*=1.-q;   /* the population glow stays off over a painted city */
    else{rp*=(1.+.4*q)*(1.-.45*sk*q*(1.-uDay));vR=rp;vHf=rp+.75/uDpr;gl_PointSize=min(2.*vHf*uDpr*uPs,uPm);}}
-  if(cv>0.&&uCA>0.){float cu=cv*uCA;al*=mix(1.,clamp(((aJ+.5)/256.+.15-cv*1.3)*7.,0.,1.)*(1.-.3*cv),uCA);
+  /* by day the dots under the city fade in evenly over the street-level ground, which stays solid until they cover it,
+     so the ocean colour behind never shows through mid-crossfade */
+  if(cv>0.&&uCA>0.){float cu=cv*uCA;al*=uDay>.5?1.-cu:mix(1.,clamp(((aJ+.5)/256.+.15-cv*1.3)*7.,0.,1.)*(1.-.3*cv),uCA);
    if(al<=0.){vA=0.;vHf=1.;vR=1.;gl_PointSize=0.;gl_Position=vec4(-2.,-2.,0.,1.);return;}
-   rp*=1.-.4*cu;vR=rp;vHf=rp+.75/uDpr;gl_PointSize=min(2.*vHf*uDpr*uPs,uPm);}}   /* the dots that stay also shrink a little toward the city */
+   rp*=1.-.4*cu*(1.-uDay);vR=rp;vHf=rp+.75/uDpr;gl_PointSize=min(2.*vHf*uDpr*uPs,uPm);}}   /* the dots that stay also shrink a little toward the city */
+ /* by day each ground dot also carries a ring of its own colour, darker, out to where the next dot's ring begins:
+    the dots stay distinct, and the land never shows the ocean colour between them (uGk: ring size; the sea, on every
+    other point, uGs) */
+ float ko=kr>1.?mix(max(ro,rp)/rp,1.,rg):1.;vKo=ko;vR=rp;vHf=rp*ko+.75/uDpr;gl_PointSize=min(2.*vHf*uDpr*uPs,uPm);
  float fg=smoothstep(uFog.x,uFog.y,c.w);
  if(uDay>.5){fg*=.5;float na=vX.a+fg-vX.a*fg;if(na>.001)vX=vec4((vX.rgb*vX.a*(1.-fg)+uHzD*fg)/na,na);vA=al;}   /* by day the dots stay solid and take on the haze */
  else vA=(1.-fg*.92)*al;
  float vb=max(uNear,c.w*(1.-uBias));c.z=(uZa*vb+uZb)/vb*c.w;gl_Position=c;}`,
  dotF3:`#version 300 es
-precision highp float;flat in int vC;flat in int vCp;in float vA;in float vT;in float vHf;in float vR;in vec4 vX;in float vMul;uniform vec3 uPal[139];uniform float uA,uDay;uniform mat2 uMi;out vec4 o;
+precision highp float;flat in int vC;flat in int vCp;in float vA;in float vT;in float vHf;in float vR;in vec4 vX;in float vMul;uniform vec3 uPal[139];uniform float uA,uDay,uGd;uniform mat2 uMi;flat in float vKo;out vec4 o;
 /* 0–138: the palette; 140+: the sea floor: the shelf in pale teal, slope and basins in blue, the abyssal plain a
    touch darker, and the trenches (deeper than ~6.5 km) nearly black, so they read as grooves in the floor */
 vec3 pc(int i){if(i<140)return uPal[i];float t=float(i-140)/47.;vec3 c;
  /* by day the deep, saturated blue of the ocean from orbit, turning teal over the shallows */
  if(uDay>.5){c=mix(vec3(.1,.25,.33),vec3(.05,.13,.29),smoothstep(0.,.3,t));c=mix(c,vec3(.04,.1,.25),smoothstep(.5,.8,t));return mix(c,vec3(.02,.05,.15),smoothstep(.83,.95,t));}
  c=mix(vec3(.22,.52,.64),vec3(.11,.24,.42),smoothstep(0.,.36,t));c=mix(c,vec3(.09,.19,.36),smoothstep(.55,.8,t));return mix(c,vec3(.025,.05,.11),smoothstep(.83,.95,t))*.42;}
-void main(){vec2 vL=uMi*((gl_PointCoord*2.-1.)*vHf)/vR;float d=length(vL),fw=max(fwidth(d),1e-4),c=clamp((1.-d)/fw+.5,0.,1.);if(c<=0.)discard;float a=c*uA*vA;
- vec3 col=mix(pc(vCp),pc(vC),vT)*vMul;col=mix(col,vX.rgb,vX.a);o=vec4(col*a,a);}`,
+void main(){vec2 vL=uMi*((gl_PointCoord*2.-1.)*vHf)/vR;float d=length(vL),fw=max(fwidth(d),1e-4),c=clamp((vKo-d)/fw+.5,0.,1.);if(c<=0.)discard;float a=c*uA*vA,dc=vKo>1.?clamp((1.-d)/fw+.5,0.,1.):1.;
+ vec3 col=mix(pc(vCp),pc(vC),vT)*vMul;col=mix(col,vX.rgb,vX.a)*(vKo>1.?mix(vC>=140?.62:uGd,1.25,dc):1.);   /* by day: a bright dot in a dark ring of its own colour */o=vec4(col*a,a);}`,
  glowF3:`#version 300 es
 precision highp float;flat in int vC;flat in int vCp;in float vA;in float vT;in float vHf;in float vR;uniform float uA;uniform mat2 uMi;
 layout(location=0) out vec4 o0;layout(location=1) out vec4 o1;layout(location=2) out vec4 o2;
@@ -2132,16 +2160,22 @@ void main(){vec2 vL=uMi*((gl_PointCoord*2.-1.)*vHf)/vR;float d=length(vL),fw=max
  terV:`#version 300 es
 layout(location=0) in vec3 aG;
 uniform highp sampler2D uHt;uniform mat4 uVP;uniform ivec2 uC;uniform int uL;uniform float uZs,uHM;uniform vec4 uGeo;
-out float vW;out float vSh;
+out float vW;out float vSh;out vec2 vWp;
 float hAt(ivec2 q,ivec2 sz){if(q.x<0||q.y<0||q.x>=sz.x||q.y>=sz.y)return 0.;float v=texelFetch(uHt,q,uL).r;return v*v*uHM;}
 void main(){ivec2 sz=textureSize(uHt,uL);ivec2 q=uC+ivec2(aG.xy);float h=hAt(q,sz),st=float(1<<uL);
- vec3 p=vec3(uGeo.x+float(q.x)*st*uGeo.y,uGeo.z+float(q.y)*st*uGeo.w,aG.z>.5?0.:h*uZs);
+ vec3 p=vec3(uGeo.x+float(q.x)*st*uGeo.y,uGeo.z+float(q.y)*st*uGeo.w,aG.z>.5?0.:h*uZs);vWp=p.xy;
  float hx=(hAt(q+ivec2(1,0),sz)-hAt(q-ivec2(1,0),sz))*uZs/(2.*st*uGeo.y),hy=(hAt(q+ivec2(0,1),sz)-hAt(q-ivec2(0,1),sz))*uZs/(2.*st*uGeo.w);
  vSh=max(0.,dot(normalize(vec3(-hx,-hy,1.)),normalize(vec3(-.55,-.6,.58)))-.58)*2.4;
  vec4 c=uVP*vec4(p,1.);vW=c.w;gl_Position=c;}`,
  terF:`#version 300 es
-precision highp float;in float vW;in float vSh;uniform vec3 uHz,uFog,uSL;uniform float uSA;out vec4 o;
-void main(){float f=smoothstep(uFog.x,uFog.y,vW)*uFog.z,s=min(1.,vSh)*uSA*(1.-f);o=vec4(uHz*f+uSL*s,f+s);}`,
+precision highp float;in float vW;in float vSh;in vec2 vWp;uniform vec3 uHz,uFog,uSL;uniform float uSA,uDay,uGd;uniform vec3 uPal[139];uniform sampler2D uLC;uniform vec4 uLCg;out vec4 o;
+/* by day the ground itself takes the land-cover colour under it, as dark as the dots' rings, so wherever the dots
+   leave a gap (zoom changes, tiles fading in) the land still shows land; the sea and lakes are left open */
+void main(){float f=smoothstep(uFog.x,uFog.y,vW)*uFog.z,s=min(1.,vSh)*uSA*(1.-f);
+ if(uDay>.5){ivec2 sz=textureSize(uLC,0),q=ivec2(vec2(vWp.x*uLCg.x+uLCg.y,vWp.y*uLCg.z+uLCg.w)*vec2(sz));
+  int k=int(texelFetch(uLC,clamp(q,ivec2(0),sz-ivec2(1)),0).r*255.+.5);
+  if(k>=2&&k<=30){o=vec4(mix(uPal[19+(k-2)*4+2]*uGd,uHz,f),1.);return;}}
+ o=vec4(uHz*f+uSL*s,f+s);}`,
  /* sky and open sea: a full-screen pass behind everything (depth 1), so the land hides it */
  skyV:`#version 300 es
 void main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));gl_Position=vec4(p*2.-1.,1.,1.);}`,
@@ -2165,7 +2199,7 @@ const GL={gl:null,lost:false,
   try{if(typeof WebGL2RenderingContext==="undefined"||typeof DecompressionStream==="undefined")return false;
     const gl=GLC.getContext("webgl2",{alpha:true,premultipliedAlpha:true,antialias:false,depth:true,stencil:false,preserveDrawingBuffer:false,powerPreference:"high-performance"});if(!gl)return false;this.gl=gl;
     GLC.addEventListener("webglcontextlost",e=>{e.preventDefault();this.lost=true});
-    GLC.addEventListener("webglcontextrestored",()=>{try{this.setup();this.lost=false}catch(e){glOff();return}
+    GLC.addEventListener("webglcontextrestored",()=>{LCG.tex=null;LCG.st=0;try{this.setup();this.lost=false}catch(e){glOff();return}
       STALE.clear();TL.clear();tlPx=0;BASE_OK=false;prevZ=-1;TW.ep++;TW.pend.clear();invalidate()});
     this.setup();return true}catch(e){this.gl=null;return false}},
  setup(){const gl=this.gl;
@@ -2205,7 +2239,7 @@ const GL={gl:null,lost:false,
   if(u.uLg){const cx=COSL*SCALE,st=LEAFM.STEP;gl.uniform4f(u.uLg,1/(cx*st*LEAFM.W),(129-LEAFM.LON0)/(st*LEAFM.W),1/(SCALE*st*LEAFM.H),(LEAFM.LAT0-46)/(st*LEAFM.H))}
   if(u.uLf)gl.uniform3f(u.uLf,leafDay(),LEAFM.A1,LEAFM.A2);
   if(u.uFx)gl.uniform2f(u.uFx,on&&SET.leaves&&(SET.dots==="terrain"||DAY())?1:0,SET.parks?1:0);
-  const dy=DAY();if(u.uGk)gl.uniform1f(u.uGk,dy?2.15:1);if(u.uGs)gl.uniform1f(u.uGs,dy?7:1);if(u.uLk)gl.uniform1f(u.uLk,dy?.42:.2);if(u.uDay)gl.uniform1f(u.uDay,dy?1:0)},
+  const dy=DAY();if(u.uGk)gl.uniform1f(u.uGk,dy?2.15:1);if(u.uGd)gl.uniform1f(u.uGd,dy?.42:1);if(u.uGs)gl.uniform1f(u.uGs,dy?7:1);if(u.uLk)gl.uniform1f(u.uLk,dy?.42:.2);if(u.uDay)gl.uniform1f(u.uDay,dy?1:0)},
  /* palette from the current light ramp (+ land, park, water) */
  pal(){if(this.rk===RAMP&&this.lk===LCPAL)return;this.rk=RAMP;this.lk=LCPAL;const c=s=>s.startsWith("#")?hex(s).map(v=>v/255):s.match(/\d+/g).slice(0,3).map(v=>v/255),gc=GROUNDC();
   this.P=new Float32Array([...RAMP.flatMap(c),...c(gc.land),...c(gc.park),...c(gc.water),...LCPAL.flatMap(q=>q.map(v=>v/255))]);this.G=this.P.slice(12,48)},
@@ -2266,6 +2300,8 @@ const GL={gl:null,lost:false,
   gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LESS);
   if(this.skip!=="ground"&&this.mkHt()){const P=this.pTer,u=P.u;gl.useProgram(P.p);gl.uniformMatrix4fv(u.uVP,false,VP);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,this.ht);gl.uniform1i(u.uHt,0);
     gl.uniform1f(u.uZs,m.zs);gl.uniform1f(u.uHM,ELEVM.HMAX);gl.uniform4f(u.uGeo,GEO.x0,GEO.dx,GEO.y0,GEO.dy);gl.uniform3f(u.uHz,HZ[0],HZ[1],HZ[2]);gl.uniform3f(u.uFog,FG[0],FG[1],FG[2]);gl.uniform1f(u.uSA,sa);gl.uniform3f(u.uSL,SL[0],SL[1],SL[2]);
+    {const lt=DY?lcGround(gl):null;gl.uniform1f(u.uDay,lt?1:0);if(lt){gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,lt);gl.uniform1i(u.uLC,4);gl.activeTexture(gl.TEXTURE0);
+      gl.uniform3fv(u.uPal,this.P);gl.uniform1f(u.uGd,.42);const cx=COSL*SCALE,st=LCM.STEP;gl.uniform4f(u.uLCg,1/(cx*st*LCM.W),(129-LCM.LON0)/(st*LCM.W),1/(SCALE*st*LCM.H),(LCM.LAT0-46)/(st*LCM.H))}}
     /* depth first, then colour for the nearest surface only (the haze must not pile up through hidden slopes) */
     gl.bindVertexArray(this.tVao);const ch=chunks(m,32,14,7).sort((a,b)=>a[3]-b[3]);this.nch=ch.length;
     const all=()=>{for(const[L,cx,cy]of ch){gl.uniform2i(u.uC,cx*32,cy*32);gl.uniform1i(u.uL,L);gl.drawElements(gl.TRIANGLES,this.tN,gl.UNSIGNED_SHORT,0)}};
@@ -2287,7 +2323,8 @@ const GL={gl:null,lost:false,
    gl.uniform1i(u.uCMode,cb[8]);gl.uniform1i(u.uPk,cb[9]);gl.uniform4f(u.uCMB,mb[0],mb[1],mb[2],mb[3])}
   if(u.uCOn)gl.uniform1f(u.uCOn,cb[4]);
   if(u.uNT){const nr=cb[11]&&CITYL.nt&&CITYL.nt[cb[11]],on=nr&&nr.tex?1:0;gl.activeTexture(gl.TEXTURE7);gl.bindTexture(gl.TEXTURE_2D,on?nr.tex:CITYL.white(gl));gl.uniform1i(u.uNT,7);gl.activeTexture(gl.TEXTURE0);
-   gl.uniform1f(u.uNTon,on?clamp((1-CK.cf)*2.5,0,1):0);if(on){gl.uniform4f(u.uNTB,nr.box[0],nr.box[1],nr.box[2],nr.box[3]);gl.uniform1f(u.uNTl,(nr.box[2]-nr.box[0])/nr.W)}}}};
+   gl.uniform1f(u.uNTon,on?clamp((1-CK.cf)*2.5,0,1):0);if(on){gl.uniform4f(u.uNTB,nr.box[0],nr.box[1],nr.box[2],nr.box[3]);gl.uniform1f(u.uNTl,(nr.box[2]-nr.box[0])/nr.W)}
+   if(u.uHM){const hm=on&&nr.hmt?1:0;gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_2D,hm?nr.hmt:CITYL.white(gl));gl.uniform1i(u.uHM,5);gl.activeTexture(gl.TEXTURE0);gl.uniform1f(u.uHMon,hm)}}}};
   const pass=(P,r)=>{const u=P.u;gl.uniform1f(u.uGp,r===1?1:0);for(const it of list){const b=it[0];if(!b.n[r])continue;const k=it[3]/(LT_N*LT_SP),cl=it[5];
     gl.uniform3f(u.uO,it[1],it[2],k);gl.uniform1f(u.uA,it[4]);gl.uniform1f(u.uZ,it[8]);gl.uniform1f(u.uTf,it[9]);gl.uniform1f(u.uBt,it[10]);
     if(cl)gl.uniform4f(u.uClip,cl[0],cl[1],cl[2],cl[3]);else gl.uniform4f(u.uClip,-1,-1,1e6,1e6);
@@ -2388,7 +2425,7 @@ void main(){float seed=vK.x,kind=vK.y,H=vK.z;vec3 c;
 layout(location=0) in vec3 aP;layout(location=1) in vec2 aT;uniform mat4 uVP;uniform float uZs,uMpu;out vec2 vT;out vec2 vWp;out float vW;
 void main(){vT=aT;vWp=aP.xy;vec4 cp=uVP*vec4(aP.xy,aP.z*uZs+.6/uMpu,1.);gl_Position=cp;vW=cp.w;}`,
  gF:`#version 300 es
-precision highp float;in vec2 vT;in vec2 vWp;in float vW;out vec4 o;uniform sampler2D uTex,uCM;uniform float uA,uRiv,uDay;uniform int uCMode;uniform vec4 uBox,uCMB;uniform vec3 uHz,uFog;
+precision highp float;in vec2 vT;in vec2 vWp;in float vW;out vec4 o;uniform sampler2D uTex,uCM,uHM;uniform float uA,uRiv,uDay,uHMon;uniform int uCMode;uniform vec4 uBox,uCMB,uHMB;uniform vec3 uHz,uFog;
 float g21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 /* the ground picture holds the night colours; each texel is sorted back into its kind (water, green, street, block)
    and given that kind's colour: by day the satellite photo's grey-lavender with paler streets, park green and the
@@ -2463,7 +2500,13 @@ function cityNightAdd(t,d){try{const N=CITYL.nt||(CITYL.nt={});let r=N[t.cid];
   const src=d.glo||d.ground;if(src&&d.ext){const e=d.ext.map(v=>v/10),X0=gx(e[0]),X1=gx(e[2]),Y0=gy(e[3]),Y1=gy(e[1]),im=new Image();r.pend++;
     im.onload=()=>{try{r.cx.drawImage(im,X0,Y0,X1-X0,Y1-Y0)}catch(e){}r.pend--;r.dirty=true;r.t=performance.now();invalidate()};im.onerror=()=>{r.pend--};im.src=src}
   r.dirty=true;r.t=performance.now()}catch(e){console.warn("city night map:",e)}}
+/* the house mask (30 m): 1 where there are houses within about 100 m, easing to 0 across open ground. Every 30 m cell
+   with buildings counts, then two box passes of ±60 m close the gaps between houses (courtyards, lanes) while a park or
+   wooded hill wider than ~150 m opens up. A lone farmhouse in the forest stays under the threshold, so its dots stay. */
+function cityHouseMask(r,T){const W=r.W,H=r.H,n=W*H,h=new Float32Array(n),m=new Uint8Array(n);for(let i=0;i<n;i++)h[i]=r.F[i]>.03?1:0;
+  cityBlur(h,T,W,H,2,2);for(let i=0;i<n;i++)m[i]=Math.min(255,Math.round(h[i]*255));return m}
 function cityNightBake(r){const W=r.W,H=r.H,n=W*H,l=Float32Array.from(r.L),b=Float32Array.from(r.B),f=Float32Array.from(r.F),e=new Float32Array(n),T=new Float32Array(n),G=r.cx.getImageData(0,0,W,H).data;
+  r.hm=cityHouseMask(r,T);
   cityBlur(l,T,W,H,1,2);cityBlur(b,T,W,H,1,2);cityBlur(f,T,W,H,1,1);
   for(let i=0;i<n;i++){const a=1-Math.exp(-l[i]/4),c=1-Math.exp(-b[i]/7);l[i]=a;b[i]=c;e[i]=a*.4+c*.6+a*c*.2}
   const hh=Float32Array.from(e);cityBlur(hh,T,W,H,12,2);
@@ -2482,11 +2525,15 @@ function cityGroundCol(r,g,b,day,out){
   const k=1.05,l=(r*.3+g*.45+b*.25)*k;out[0]=r*k*.45+l*.55;out[1]=g*k*.45+l*.55;out[2]=b*k*.45+l*.55;return out}
 function cityNightWork(gl){if(!CITYL.nt)return;const now=performance.now();
   for(const cid in CITYL.nt){const r=CITYL.nt[cid];
-    if(r.dirty&&!r.pend&&(now-r.t>2500||!CITY_TILES.some(t=>t.cid===cid&&(t.st===1||t.st===2)))){try{cityNightBake(r)}catch(e){console.warn("city night map:",e);r.dirty=false;continue}if(r.tex){gl.deleteTexture(r.tex);r.tex=null}}
+    if(r.dirty&&!r.pend&&(now-r.t>2500||!CITY_TILES.some(t=>t.cid===cid&&(t.st===1||t.st===2)))){try{cityNightBake(r)}catch(e){console.warn("city night map:",e);r.dirty=false;continue}if(r.tex){gl.deleteTexture(r.tex);r.tex=null}if(r.hmt){gl.deleteTexture(r.hmt);r.hmt=null}}
     if(!r.tex&&r.px){const tx=gl.createTexture();gl.activeTexture(gl.TEXTURE7);gl.bindTexture(gl.TEXTURE_2D,tx);gl.pixelStorei(gl.UNPACK_ALIGNMENT,4);
       gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,r.W,r.H,0,gl.RGBA,gl.UNSIGNED_BYTE,r.px);gl.generateMipmap(gl.TEXTURE_2D);
       gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.activeTexture(gl.TEXTURE0);r.tex=tx;invalidate()}}}
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.activeTexture(gl.TEXTURE0);r.tex=tx;invalidate()}
+    if(!r.hmt&&r.hm){const tx=gl.createTexture();gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_2D,tx);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,r.W,r.H,0,gl.RED,gl.UNSIGNED_BYTE,r.hm);gl.generateMipmap(gl.TEXTURE_2D);gl.pixelStorei(gl.UNPACK_ALIGNMENT,4);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.activeTexture(gl.TEXTURE0);r.hmt=tx;invalidate()}}}
 const CITYL={progs:null,drawn:false,fpsEl:null,fpsT:0,
  /* the nearest city with a tile loaded: its outer box (the fade edge) and every loaded tile of it (the dots give way there) */
  fadeBox(){let best=null,bd=1e9;for(const t of CITY_TILES){if(t.st!==3)continue;const b=t.wb,d=Math.hypot(Math.max(b[0]-cam.x,0,cam.x-b[2]),Math.max(b[1]-cam.y,0,cam.y-b[3]));if(d<bd){bd=d;best=t}}
@@ -2521,7 +2568,7 @@ const CITYL={progs:null,drawn:false,fpsEl:null,fpsT:0,
     quad([1,-1,0],[1,1,0],[1,1,1],[1,-1,1],0);quad([-1,1,0],[-1,-1,0],[-1,-1,1],[-1,1,1],1);quad([1,1,0],[-1,1,0],[-1,1,1],[1,1,1],2);
     quad([-1,-1,0],[1,-1,0],[1,-1,1],[-1,-1,1],3);quad([-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1],4);
     this.boxBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,this.boxBuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);
-    if(!this.hooked){this.hooked=true;GLC.addEventListener("webglcontextrestored",()=>{CITYL.progs=null;CITYL.wt=null;CITYL.nChunks=0;if(CITYL.nt)for(const k in CITYL.nt)CITYL.nt[k].tex=null;CITYL.nHi=0;CITYL.cq=[];if(CITYL.cm)for(const k in CITYL.cm){CITYL.cm[k].tex=null;CITYL.maskTex(CITYL.cm[k])}for(const t of CITY_TILES)if(t.st===3)t.st=t.data?2:0})}
+    if(!this.hooked){this.hooked=true;GLC.addEventListener("webglcontextrestored",()=>{CITYL.progs=null;CITYL.wt=null;CITYL.nChunks=0;if(CITYL.nt)for(const k in CITYL.nt){CITYL.nt[k].tex=null;CITYL.nt[k].hmt=null}CITYL.nHi=0;CITYL.cq=[];if(CITYL.cm)for(const k in CITYL.cm){CITYL.cm[k].tex=null;CITYL.maskTex(CITYL.cm[k])}for(const t of CITY_TILES)if(t.st===3)t.st=t.data?2:0})}
     return true}catch(e){console.warn("city layer off:",e);SET.city=false;return false}},
  build(gl,t){if(!t.sub&&!t.ntDone){t.ntDone=true;cityNightAdd(t,t.data)}if(t.data.lazy&&!t.sub)return cityBuildLazy(gl,t);const d=t.data,K=COSL*SCALE,wx=x=>(x/d.kx+d.lon0-129)*K,wy=y=>(46-(y/d.ky+d.lat0))*SCALE,MX=d.kx/K,MY=d.ky/SCALE;
   let sd=987654321;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
@@ -2615,9 +2662,10 @@ const CITYL={progs:null,drawn:false,fpsEl:null,fpsT:0,
   gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
   for(const t of CITY_TILES){if(t.st!==3)continue;const b=t.wb,g=t.g;if(!boxIn(m,b[0],b[1],-.1,b[2],b[3],(g.hmax+60)/M_PER_U+.4))continue;any=true;
     if(g.lazy)cityHiGround(gl,m,t,g);
-    if(g.tex&&CK.cf>0){gl.depthMask(false);set(Pg.g,t);gl.uniform1f(Pg.g.u.uA,CK.cf);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,g.hi||g.tex);gl.uniform1i(Pg.g.u.uTex,0);
+    if(g.tex&&CK.cf>0){gl.depthMask(false);set(Pg.g,t);gl.uniform1f(Pg.g.u.uA,DAY()?cs01(CK.cf/.1):CK.cf);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,g.hi||g.tex);gl.uniform1i(Pg.g.u.uTex,0);
       {const cm=this.cm&&this.cm[t.cid],on=cm&&cm.tex?1:0;gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,on?cm.tex:this.white(gl));gl.uniform1i(Pg.g.u.uCM,1);gl.activeTexture(gl.TEXTURE0);
        gl.uniform1i(Pg.g.u.uCMode,on);if(on)gl.uniform4f(Pg.g.u.uCMB,cm.box[0],cm.box[1],cm.box[2],cm.box[3])}
+      {const nr=this.nt&&this.nt[t.cid],hm=nr&&nr.hmt?1:0;if(Pg.g.u.uHM){gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_2D,hm?nr.hmt:this.white(gl));gl.uniform1i(Pg.g.u.uHM,5);gl.activeTexture(gl.TEXTURE0);gl.uniform1f(Pg.g.u.uHMon,hm);if(hm)gl.uniform4f(Pg.g.u.uHMB,nr.box[0],nr.box[1],nr.box[2],nr.box[3])}}
       gl.bindVertexArray(g.gv);gl.drawElements(gl.TRIANGLES,g.gn,gl.UNSIGNED_SHORT,0)}
     if(CK.bf<=0)continue;   /* far enough that every building has sunk away: nothing more to draw (or build) here */
     if(g.lazy){cityLazyDraw(gl,m,t,g,set,Pg);gl.bindVertexArray(g.lm);gl.drawArrays(gl.TRIANGLES,0,g.lmN);
