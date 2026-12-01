@@ -1234,7 +1234,7 @@ const S_MIN=.18;let S_MAX=60,TILT_MAX=1.0;
    eased toward true height (flat), how far the buildings have risen (vis), and the governor's quality level (q). */
 function cityUnpack(buf){const u=new Uint8Array(buf);if(u[0]===0x1f&&u[1]===0x8b)return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"))).json();return JSON.parse(new TextDecoder().decode(u))}
 const CITY_TILES=[{id:"akasaka",url:"city-akasaka-v2.json",ll:[139.724,35.655,139.752,35.684]},
- {id:"kyoto-a1-a1",url:"city-kyoto-v5.json.gz",part:"kyoto-a1-a1",city:"kyoto",pk:0,ll:[135.64000,34.86000,135.67444,34.89333]},{id:"kyoto-a1-b1",url:"city-kyoto-v5.json.gz",part:"kyoto-a1-b1",city:"kyoto",pk:0,ll:[135.67444,34.86000,135.70889,34.89333]},{id:"kyoto-a1-a2",url:"city-kyoto-v5.json.gz",part:"kyoto-a1-a2",city:"kyoto",pk:0,ll:[135.64000,34.89333,135.67444,34.92667]},{id:"kyoto-a1-b2",url:"city-kyoto-v5.json.gz",part:"kyoto-a1-b2",city:"kyoto",pk:0,ll:[135.67444,34.89333,135.70889,34.92667]},{id:"kyoto-a1-a3",url:"city-kyoto-v5.json.gz",part:"kyoto-a1-a3",city:"kyoto",pk:0,ll:[135.64000,34.92667,135.67444,34.96000]},{id:"kyoto-a1-b3",url:"city-kyoto-v5.json.gz",part:"kyoto-a1-b3",city:"kyoto",pk:0,ll:[135.67444,34.92667,135.70889,34.96000]},{id:"kyoto-a2-a1",url:"city-kyoto-v5.json.gz",part:"kyoto-a2-a1",city:"kyoto",pk:0,ll:[135.64000,34.96000,135.67444,34.99333]},{id:"kyoto-a2-b1",url:"city-kyoto-v5.json.gz",part:"kyoto-a2-b1",city:"kyoto",pk:0,ll:[135.67444,34.96000,135.70889,34.99333]},{id:"kyoto-a2-a2",url:"city-kyoto-v5.json.gz",part:"kyoto-a2-a2",city:"kyoto",pk:0,ll:[135.64000,34.99333,135.67444,35.02667]},{id:"kyoto-a2-b2",url:"city-kyoto-v5.json.gz",part:"kyoto-a2-b2",city:"kyoto",pk:0,ll:[135.67444,34.99333,135.70889,35.02667]},{id:"kyoto-a2-a3",url:"city-kyoto-v5.json.gz",part:"kyoto-a2-a3",city:"kyoto",pk:0,ll:[135.64000,35.02667,135.67444,35.06000]},{id:"kyoto-a2-b3",url:"city-kyoto-v5.json.gz",part:"kyoto-a2-b3",city:"kyoto",pk:0,ll:[135.67444,35.02667,135.70889,35.06000]},{id:"kyoto-a3-b1",url:"city-kyoto-v5.json.gz",part:"kyoto-a3-b1",city:"kyoto",pk:0,ll:[135.67444,35.06000,135.70889,35.09333]},{id:"kyoto-a3-a2",url:"city-kyoto-v5.json.gz",part:"kyoto-a3-a2",city:"kyoto",pk:0,ll:[135.64000,35.09333,135.67444,35.12667]},{id:"kyoto-a3-b2",url:"city-kyoto-v5.json.gz",part:"kyoto-a3-b2",city:"kyoto",pk:0,ll:[135.67444,35.09333,135.70889,35.12667]},{id:"kyoto-a3-b3",url:"city-kyoto-v5.json.gz",part:"kyoto-a3-b3",city:"kyoto",pk:0,ll:[135.67444,35.12667,135.70889,35.16000]},{id:"kyoto-a1-c1",url:"city-kyoto-v5.json.gz",part:"kyoto-a1-c1",city:"kyoto",pk:0,ll:[135.70889,34.86000,135.74333,34.89333]},{id:"kyoto-a1-c2",url:"city-kyoto-v5.json.gz",part:"kyoto-a1-c2",city:"kyoto",pk:0,ll:[135.70889,34.89333,135.74333,34.92667]},{id:"kyoto-a1-c3",url:"city-kyoto-v5.json.gz",part:"kyoto-a1-c3",city:"kyoto",pk:0,ll:[135.70889,34.92667,135.74333,34.96000]},{id:"kyoto-a2-c1",url:"city-kyoto-v5.json.gz",part:"kyoto-a2-c1",city:"kyoto",pk:0,ll:[135.70889,34.96000,135.74333,34.99333]},{id:"kyoto-a2-c2",url:"city-kyoto-v5.json.gz",part:"kyoto-a2-c2",city:"kyoto",pk:0,ll:[135.70889,34.99333,135.74333,35.02667]},{id:"kyoto-a2-c3",url:"city-kyoto-v5.json.gz",part:"kyoto-a2-c3",city:"kyoto",pk:0,ll:[135.70889,35.02667,135.74333,35.06000]},{id:"kyoto-a3-c1",url:"city-kyoto-v5.json.gz",part:"kyoto-a3-c1",city:"kyoto",pk:0,ll:[135.70889,35.06000,135.74333,35.09333]},{id:"kyoto-a3-c2",url:"city-kyoto-v5.json.gz",part:"kyoto-a3-c2",city:"kyoto",pk:0,ll:[135.70889,35.09333,135.74333,35.12667]},{id:"kyoto-a3-c3",url:"city-kyoto-v5.json.gz",part:"kyoto-a3-c3",city:"kyoto",pk:0,ll:[135.70889,35.12667,135.74333,35.16000]},{id:"kyoto-b1-a1",url:"city-kyoto-v5.json.gz",part:"kyoto-b1-a1",city:"kyoto",pk:0,ll:[135.74333,34.86000,135.77778,34.89333]},{id:"kyoto-b1-b1",url:"city-kyoto-v5.json.gz",part:"kyoto-b1-b1",city:"kyoto",pk:0,ll:[135.77778,34.86000,135.81222,34.89333]},{id:"kyoto-b1-a2",url:"city-kyoto-v5.json.gz",part:"kyoto-b1-a2",city:"kyoto",pk:0,ll:[135.74333,34.89333,135.77778,34.92667]},{id:"kyoto-b1-b2",url:"city-kyoto-v5.json.gz",part:"kyoto-b1-b2",city:"kyoto",pk:0,ll:[135.77778,34.89333,135.81222,34.92667]},{id:"kyoto-b1-a3",url:"city-kyoto-v5.json.gz",part:"kyoto-b1-a3",city:"kyoto",pk:0,ll:[135.74333,34.92667,135.77778,34.96000]},{id:"kyoto-b1-b3",url:"city-kyoto-v5.json.gz",part:"kyoto-b1-b3",city:"kyoto",pk:0,ll:[135.77778,34.92667,135.81222,34.96000]},{id:"kyoto-b2-a1",url:"city-kyoto-v5.json.gz",part:"kyoto-b2-a1",city:"kyoto",pk:0,ll:[135.74333,34.96000,135.77778,34.99333]},{id:"kyoto-b2-b1",url:"city-kyoto-v5.json.gz",part:"kyoto-b2-b1",city:"kyoto",pk:0,ll:[135.77778,34.96000,135.81222,34.99333]},{id:"kyoto-b2-a2",url:"city-kyoto-v5.json.gz",part:"kyoto-b2-a2",city:"kyoto",pk:0,ll:[135.74333,34.99333,135.77778,35.02667]},{id:"kyoto-b2-b2",url:"city-kyoto-v5.json.gz",part:"kyoto-b2-b2",city:"kyoto",pk:0,ll:[135.77778,34.99333,135.81222,35.02667]},{id:"kyoto-b2-a3",url:"city-kyoto-v5.json.gz",part:"kyoto-b2-a3",city:"kyoto",pk:0,ll:[135.74333,35.02667,135.77778,35.06000]},{id:"kyoto-b2-b3",url:"city-kyoto-v5.json.gz",part:"kyoto-b2-b3",city:"kyoto",pk:0,ll:[135.77778,35.02667,135.81222,35.06000]},{id:"kyoto-b3-a1",url:"city-kyoto-v5.json.gz",part:"kyoto-b3-a1",city:"kyoto",pk:0,ll:[135.74333,35.06000,135.77778,35.09333]},{id:"kyoto-b3-b1",url:"city-kyoto-v5.json.gz",part:"kyoto-b3-b1",city:"kyoto",pk:0,ll:[135.77778,35.06000,135.81222,35.09333]},{id:"kyoto-b3-a2",url:"city-kyoto-v5.json.gz",part:"kyoto-b3-a2",city:"kyoto",pk:0,ll:[135.74333,35.09333,135.77778,35.12667]},{id:"kyoto-b3-b2",url:"city-kyoto-v5.json.gz",part:"kyoto-b3-b2",city:"kyoto",pk:0,ll:[135.77778,35.09333,135.81222,35.12667]},{id:"kyoto-b3-a3",url:"city-kyoto-v5.json.gz",part:"kyoto-b3-a3",city:"kyoto",pk:0,ll:[135.74333,35.12667,135.77778,35.16000]},{id:"kyoto-b3-b3",url:"city-kyoto-v5.json.gz",part:"kyoto-b3-b3",city:"kyoto",pk:0,ll:[135.77778,35.12667,135.81222,35.16000]},{id:"kyoto-b1-c1",url:"city-kyoto-v5.json.gz",part:"kyoto-b1-c1",city:"kyoto",pk:0,ll:[135.81222,34.86000,135.84667,34.89333]},{id:"kyoto-b1-c2",url:"city-kyoto-v5.json.gz",part:"kyoto-b1-c2",city:"kyoto",pk:0,ll:[135.81222,34.89333,135.84667,34.92667]},{id:"kyoto-b1-c3",url:"city-kyoto-v5.json.gz",part:"kyoto-b1-c3",city:"kyoto",pk:0,ll:[135.81222,34.92667,135.84667,34.96000]},{id:"kyoto-b2-c1",url:"city-kyoto-v5.json.gz",part:"kyoto-b2-c1",city:"kyoto",pk:0,ll:[135.81222,34.96000,135.84667,34.99333]},{id:"kyoto-b2-c2",url:"city-kyoto-v5.json.gz",part:"kyoto-b2-c2",city:"kyoto",pk:0,ll:[135.81222,34.99333,135.84667,35.02667]},{id:"kyoto-b2-c3",url:"city-kyoto-v5.json.gz",part:"kyoto-b2-c3",city:"kyoto",pk:0,ll:[135.81222,35.02667,135.84667,35.06000]},{id:"kyoto-b3-c1",url:"city-kyoto-v5.json.gz",part:"kyoto-b3-c1",city:"kyoto",pk:0,ll:[135.81222,35.06000,135.84667,35.09333]},{id:"kyoto-b3-c2",url:"city-kyoto-v5.json.gz",part:"kyoto-b3-c2",city:"kyoto",pk:0,ll:[135.81222,35.09333,135.84667,35.12667]},{id:"kyoto-b3-c3",url:"city-kyoto-v5.json.gz",part:"kyoto-b3-c3",city:"kyoto",pk:0,ll:[135.81222,35.12667,135.84667,35.16000]},{id:"kyoto-c1-a1",url:"city-kyoto-v5.json.gz",part:"kyoto-c1-a1",city:"kyoto",pk:0,ll:[135.84667,34.86000,135.88111,34.89333]},{id:"kyoto-c1-b1",url:"city-kyoto-v5.json.gz",part:"kyoto-c1-b1",city:"kyoto",pk:0,ll:[135.88111,34.86000,135.91556,34.89333]},{id:"kyoto-c1-a2",url:"city-kyoto-v5.json.gz",part:"kyoto-c1-a2",city:"kyoto",pk:0,ll:[135.84667,34.89333,135.88111,34.92667]},{id:"kyoto-c1-b2",url:"city-kyoto-v5.json.gz",part:"kyoto-c1-b2",city:"kyoto",pk:0,ll:[135.88111,34.89333,135.91556,34.92667]},{id:"kyoto-c1-a3",url:"city-kyoto-v5.json.gz",part:"kyoto-c1-a3",city:"kyoto",pk:0,ll:[135.84667,34.92667,135.88111,34.96000]},{id:"kyoto-c1-b3",url:"city-kyoto-v5.json.gz",part:"kyoto-c1-b3",city:"kyoto",pk:0,ll:[135.88111,34.92667,135.91556,34.96000]},{id:"kyoto-c2-a1",url:"city-kyoto-v5.json.gz",part:"kyoto-c2-a1",city:"kyoto",pk:0,ll:[135.84667,34.96000,135.88111,34.99333]},{id:"kyoto-c2-b1",url:"city-kyoto-v5.json.gz",part:"kyoto-c2-b1",city:"kyoto",pk:0,ll:[135.88111,34.96000,135.91556,34.99333]},{id:"kyoto-c2-a2",url:"city-kyoto-v5.json.gz",part:"kyoto-c2-a2",city:"kyoto",pk:0,ll:[135.84667,34.99333,135.88111,35.02667]},{id:"kyoto-c2-b2",url:"city-kyoto-v5.json.gz",part:"kyoto-c2-b2",city:"kyoto",pk:0,ll:[135.88111,34.99333,135.91556,35.02667]},{id:"kyoto-c2-a3",url:"city-kyoto-v5.json.gz",part:"kyoto-c2-a3",city:"kyoto",pk:0,ll:[135.84667,35.02667,135.88111,35.06000]},{id:"kyoto-c2-b3",url:"city-kyoto-v5.json.gz",part:"kyoto-c2-b3",city:"kyoto",pk:0,ll:[135.88111,35.02667,135.91556,35.06000]},{id:"kyoto-c3-a1",url:"city-kyoto-v5.json.gz",part:"kyoto-c3-a1",city:"kyoto",pk:0,ll:[135.84667,35.06000,135.88111,35.09333]},{id:"kyoto-c3-b1",url:"city-kyoto-v5.json.gz",part:"kyoto-c3-b1",city:"kyoto",pk:0,ll:[135.88111,35.06000,135.91556,35.09333]},{id:"kyoto-c3-a2",url:"city-kyoto-v5.json.gz",part:"kyoto-c3-a2",city:"kyoto",pk:0,ll:[135.84667,35.09333,135.88111,35.12667]},{id:"kyoto-c3-b2",url:"city-kyoto-v5.json.gz",part:"kyoto-c3-b2",city:"kyoto",pk:0,ll:[135.88111,35.09333,135.91556,35.12667]},{id:"kyoto-c3-a3",url:"city-kyoto-v5.json.gz",part:"kyoto-c3-a3",city:"kyoto",pk:0,ll:[135.84667,35.12667,135.88111,35.16000]},{id:"kyoto-c3-b3",url:"city-kyoto-v5.json.gz",part:"kyoto-c3-b3",city:"kyoto",pk:0,ll:[135.88111,35.12667,135.91556,35.16000]},{id:"kyoto-c1-c1",url:"city-kyoto-v5.json.gz",part:"kyoto-c1-c1",city:"kyoto",pk:0,ll:[135.91556,34.86000,135.95000,34.89333]},{id:"kyoto-c1-c2",url:"city-kyoto-v5.json.gz",part:"kyoto-c1-c2",city:"kyoto",pk:0,ll:[135.91556,34.89333,135.95000,34.92667]},{id:"kyoto-c1-c3",url:"city-kyoto-v5.json.gz",part:"kyoto-c1-c3",city:"kyoto",pk:0,ll:[135.91556,34.92667,135.95000,34.96000]},{id:"kyoto-c2-c1",url:"city-kyoto-v5.json.gz",part:"kyoto-c2-c1",city:"kyoto",pk:0,ll:[135.91556,34.96000,135.95000,34.99333]},{id:"kyoto-c2-c2",url:"city-kyoto-v5.json.gz",part:"kyoto-c2-c2",city:"kyoto",pk:0,ll:[135.91556,34.99333,135.95000,35.02667]},{id:"kyoto-c2-c3",url:"city-kyoto-v5.json.gz",part:"kyoto-c2-c3",city:"kyoto",pk:0,ll:[135.91556,35.02667,135.95000,35.06000]},{id:"kyoto-c3-c1",url:"city-kyoto-v5.json.gz",part:"kyoto-c3-c1",city:"kyoto",pk:0,ll:[135.91556,35.06000,135.95000,35.09333]},{id:"kyoto-c3-c2",url:"city-kyoto-v5.json.gz",part:"kyoto-c3-c2",city:"kyoto",pk:0,ll:[135.91556,35.09333,135.95000,35.12667]},{id:"kyoto-c3-c3",url:"city-kyoto-v5.json.gz",part:"kyoto-c3-c3",city:"kyoto",pk:0,ll:[135.91556,35.12667,135.95000,35.16000]}];
+ {id:"kyoto-a1-a1",url:"city-kyoto-v6.json.gz",part:"kyoto-a1-a1",city:"kyoto",pk:0,ll:[135.64000,34.86000,135.67444,34.89333]},{id:"kyoto-a1-b1",url:"city-kyoto-v6.json.gz",part:"kyoto-a1-b1",city:"kyoto",pk:0,ll:[135.67444,34.86000,135.70889,34.89333]},{id:"kyoto-a1-a2",url:"city-kyoto-v6.json.gz",part:"kyoto-a1-a2",city:"kyoto",pk:0,ll:[135.64000,34.89333,135.67444,34.92667]},{id:"kyoto-a1-b2",url:"city-kyoto-v6.json.gz",part:"kyoto-a1-b2",city:"kyoto",pk:0,ll:[135.67444,34.89333,135.70889,34.92667]},{id:"kyoto-a1-a3",url:"city-kyoto-v6.json.gz",part:"kyoto-a1-a3",city:"kyoto",pk:0,ll:[135.64000,34.92667,135.67444,34.96000]},{id:"kyoto-a1-b3",url:"city-kyoto-v6.json.gz",part:"kyoto-a1-b3",city:"kyoto",pk:0,ll:[135.67444,34.92667,135.70889,34.96000]},{id:"kyoto-a2-a1",url:"city-kyoto-v6.json.gz",part:"kyoto-a2-a1",city:"kyoto",pk:0,ll:[135.64000,34.96000,135.67444,34.99333]},{id:"kyoto-a2-b1",url:"city-kyoto-v6.json.gz",part:"kyoto-a2-b1",city:"kyoto",pk:0,ll:[135.67444,34.96000,135.70889,34.99333]},{id:"kyoto-a2-a2",url:"city-kyoto-v6.json.gz",part:"kyoto-a2-a2",city:"kyoto",pk:0,ll:[135.64000,34.99333,135.67444,35.02667]},{id:"kyoto-a2-b2",url:"city-kyoto-v6.json.gz",part:"kyoto-a2-b2",city:"kyoto",pk:0,ll:[135.67444,34.99333,135.70889,35.02667]},{id:"kyoto-a2-a3",url:"city-kyoto-v6.json.gz",part:"kyoto-a2-a3",city:"kyoto",pk:0,ll:[135.64000,35.02667,135.67444,35.06000]},{id:"kyoto-a2-b3",url:"city-kyoto-v6.json.gz",part:"kyoto-a2-b3",city:"kyoto",pk:0,ll:[135.67444,35.02667,135.70889,35.06000]},{id:"kyoto-a3-b1",url:"city-kyoto-v6.json.gz",part:"kyoto-a3-b1",city:"kyoto",pk:0,ll:[135.67444,35.06000,135.70889,35.09333]},{id:"kyoto-a3-a2",url:"city-kyoto-v6.json.gz",part:"kyoto-a3-a2",city:"kyoto",pk:0,ll:[135.64000,35.09333,135.67444,35.12667]},{id:"kyoto-a3-b2",url:"city-kyoto-v6.json.gz",part:"kyoto-a3-b2",city:"kyoto",pk:0,ll:[135.67444,35.09333,135.70889,35.12667]},{id:"kyoto-a3-b3",url:"city-kyoto-v6.json.gz",part:"kyoto-a3-b3",city:"kyoto",pk:0,ll:[135.67444,35.12667,135.70889,35.16000]},{id:"kyoto-a1-c1",url:"city-kyoto-v6.json.gz",part:"kyoto-a1-c1",city:"kyoto",pk:0,ll:[135.70889,34.86000,135.74333,34.89333]},{id:"kyoto-a1-c2",url:"city-kyoto-v6.json.gz",part:"kyoto-a1-c2",city:"kyoto",pk:0,ll:[135.70889,34.89333,135.74333,34.92667]},{id:"kyoto-a1-c3",url:"city-kyoto-v6.json.gz",part:"kyoto-a1-c3",city:"kyoto",pk:0,ll:[135.70889,34.92667,135.74333,34.96000]},{id:"kyoto-a2-c1",url:"city-kyoto-v6.json.gz",part:"kyoto-a2-c1",city:"kyoto",pk:0,ll:[135.70889,34.96000,135.74333,34.99333]},{id:"kyoto-a2-c2",url:"city-kyoto-v6.json.gz",part:"kyoto-a2-c2",city:"kyoto",pk:0,ll:[135.70889,34.99333,135.74333,35.02667]},{id:"kyoto-a2-c3",url:"city-kyoto-v6.json.gz",part:"kyoto-a2-c3",city:"kyoto",pk:0,ll:[135.70889,35.02667,135.74333,35.06000]},{id:"kyoto-a3-c1",url:"city-kyoto-v6.json.gz",part:"kyoto-a3-c1",city:"kyoto",pk:0,ll:[135.70889,35.06000,135.74333,35.09333]},{id:"kyoto-a3-c2",url:"city-kyoto-v6.json.gz",part:"kyoto-a3-c2",city:"kyoto",pk:0,ll:[135.70889,35.09333,135.74333,35.12667]},{id:"kyoto-a3-c3",url:"city-kyoto-v6.json.gz",part:"kyoto-a3-c3",city:"kyoto",pk:0,ll:[135.70889,35.12667,135.74333,35.16000]},{id:"kyoto-b1-a1",url:"city-kyoto-v6.json.gz",part:"kyoto-b1-a1",city:"kyoto",pk:0,ll:[135.74333,34.86000,135.77778,34.89333]},{id:"kyoto-b1-b1",url:"city-kyoto-v6.json.gz",part:"kyoto-b1-b1",city:"kyoto",pk:0,ll:[135.77778,34.86000,135.81222,34.89333]},{id:"kyoto-b1-a2",url:"city-kyoto-v6.json.gz",part:"kyoto-b1-a2",city:"kyoto",pk:0,ll:[135.74333,34.89333,135.77778,34.92667]},{id:"kyoto-b1-b2",url:"city-kyoto-v6.json.gz",part:"kyoto-b1-b2",city:"kyoto",pk:0,ll:[135.77778,34.89333,135.81222,34.92667]},{id:"kyoto-b1-a3",url:"city-kyoto-v6.json.gz",part:"kyoto-b1-a3",city:"kyoto",pk:0,ll:[135.74333,34.92667,135.77778,34.96000]},{id:"kyoto-b1-b3",url:"city-kyoto-v6.json.gz",part:"kyoto-b1-b3",city:"kyoto",pk:0,ll:[135.77778,34.92667,135.81222,34.96000]},{id:"kyoto-b2-a1",url:"city-kyoto-v6.json.gz",part:"kyoto-b2-a1",city:"kyoto",pk:0,ll:[135.74333,34.96000,135.77778,34.99333]},{id:"kyoto-b2-b1",url:"city-kyoto-v6.json.gz",part:"kyoto-b2-b1",city:"kyoto",pk:0,ll:[135.77778,34.96000,135.81222,34.99333]},{id:"kyoto-b2-a2",url:"city-kyoto-v6.json.gz",part:"kyoto-b2-a2",city:"kyoto",pk:0,ll:[135.74333,34.99333,135.77778,35.02667]},{id:"kyoto-b2-b2",url:"city-kyoto-v6.json.gz",part:"kyoto-b2-b2",city:"kyoto",pk:0,ll:[135.77778,34.99333,135.81222,35.02667]},{id:"kyoto-b2-a3",url:"city-kyoto-v6.json.gz",part:"kyoto-b2-a3",city:"kyoto",pk:0,ll:[135.74333,35.02667,135.77778,35.06000]},{id:"kyoto-b2-b3",url:"city-kyoto-v6.json.gz",part:"kyoto-b2-b3",city:"kyoto",pk:0,ll:[135.77778,35.02667,135.81222,35.06000]},{id:"kyoto-b3-a1",url:"city-kyoto-v6.json.gz",part:"kyoto-b3-a1",city:"kyoto",pk:0,ll:[135.74333,35.06000,135.77778,35.09333]},{id:"kyoto-b3-b1",url:"city-kyoto-v6.json.gz",part:"kyoto-b3-b1",city:"kyoto",pk:0,ll:[135.77778,35.06000,135.81222,35.09333]},{id:"kyoto-b3-a2",url:"city-kyoto-v6.json.gz",part:"kyoto-b3-a2",city:"kyoto",pk:0,ll:[135.74333,35.09333,135.77778,35.12667]},{id:"kyoto-b3-b2",url:"city-kyoto-v6.json.gz",part:"kyoto-b3-b2",city:"kyoto",pk:0,ll:[135.77778,35.09333,135.81222,35.12667]},{id:"kyoto-b3-a3",url:"city-kyoto-v6.json.gz",part:"kyoto-b3-a3",city:"kyoto",pk:0,ll:[135.74333,35.12667,135.77778,35.16000]},{id:"kyoto-b3-b3",url:"city-kyoto-v6.json.gz",part:"kyoto-b3-b3",city:"kyoto",pk:0,ll:[135.77778,35.12667,135.81222,35.16000]},{id:"kyoto-b1-c1",url:"city-kyoto-v6.json.gz",part:"kyoto-b1-c1",city:"kyoto",pk:0,ll:[135.81222,34.86000,135.84667,34.89333]},{id:"kyoto-b1-c2",url:"city-kyoto-v6.json.gz",part:"kyoto-b1-c2",city:"kyoto",pk:0,ll:[135.81222,34.89333,135.84667,34.92667]},{id:"kyoto-b1-c3",url:"city-kyoto-v6.json.gz",part:"kyoto-b1-c3",city:"kyoto",pk:0,ll:[135.81222,34.92667,135.84667,34.96000]},{id:"kyoto-b2-c1",url:"city-kyoto-v6.json.gz",part:"kyoto-b2-c1",city:"kyoto",pk:0,ll:[135.81222,34.96000,135.84667,34.99333]},{id:"kyoto-b2-c2",url:"city-kyoto-v6.json.gz",part:"kyoto-b2-c2",city:"kyoto",pk:0,ll:[135.81222,34.99333,135.84667,35.02667]},{id:"kyoto-b2-c3",url:"city-kyoto-v6.json.gz",part:"kyoto-b2-c3",city:"kyoto",pk:0,ll:[135.81222,35.02667,135.84667,35.06000]},{id:"kyoto-b3-c1",url:"city-kyoto-v6.json.gz",part:"kyoto-b3-c1",city:"kyoto",pk:0,ll:[135.81222,35.06000,135.84667,35.09333]},{id:"kyoto-b3-c2",url:"city-kyoto-v6.json.gz",part:"kyoto-b3-c2",city:"kyoto",pk:0,ll:[135.81222,35.09333,135.84667,35.12667]},{id:"kyoto-b3-c3",url:"city-kyoto-v6.json.gz",part:"kyoto-b3-c3",city:"kyoto",pk:0,ll:[135.81222,35.12667,135.84667,35.16000]},{id:"kyoto-c1-a1",url:"city-kyoto-v6.json.gz",part:"kyoto-c1-a1",city:"kyoto",pk:0,ll:[135.84667,34.86000,135.88111,34.89333]},{id:"kyoto-c1-b1",url:"city-kyoto-v6.json.gz",part:"kyoto-c1-b1",city:"kyoto",pk:0,ll:[135.88111,34.86000,135.91556,34.89333]},{id:"kyoto-c1-a2",url:"city-kyoto-v6.json.gz",part:"kyoto-c1-a2",city:"kyoto",pk:0,ll:[135.84667,34.89333,135.88111,34.92667]},{id:"kyoto-c1-b2",url:"city-kyoto-v6.json.gz",part:"kyoto-c1-b2",city:"kyoto",pk:0,ll:[135.88111,34.89333,135.91556,34.92667]},{id:"kyoto-c1-a3",url:"city-kyoto-v6.json.gz",part:"kyoto-c1-a3",city:"kyoto",pk:0,ll:[135.84667,34.92667,135.88111,34.96000]},{id:"kyoto-c1-b3",url:"city-kyoto-v6.json.gz",part:"kyoto-c1-b3",city:"kyoto",pk:0,ll:[135.88111,34.92667,135.91556,34.96000]},{id:"kyoto-c2-a1",url:"city-kyoto-v6.json.gz",part:"kyoto-c2-a1",city:"kyoto",pk:0,ll:[135.84667,34.96000,135.88111,34.99333]},{id:"kyoto-c2-b1",url:"city-kyoto-v6.json.gz",part:"kyoto-c2-b1",city:"kyoto",pk:0,ll:[135.88111,34.96000,135.91556,34.99333]},{id:"kyoto-c2-a2",url:"city-kyoto-v6.json.gz",part:"kyoto-c2-a2",city:"kyoto",pk:0,ll:[135.84667,34.99333,135.88111,35.02667]},{id:"kyoto-c2-b2",url:"city-kyoto-v6.json.gz",part:"kyoto-c2-b2",city:"kyoto",pk:0,ll:[135.88111,34.99333,135.91556,35.02667]},{id:"kyoto-c2-a3",url:"city-kyoto-v6.json.gz",part:"kyoto-c2-a3",city:"kyoto",pk:0,ll:[135.84667,35.02667,135.88111,35.06000]},{id:"kyoto-c2-b3",url:"city-kyoto-v6.json.gz",part:"kyoto-c2-b3",city:"kyoto",pk:0,ll:[135.88111,35.02667,135.91556,35.06000]},{id:"kyoto-c3-a1",url:"city-kyoto-v6.json.gz",part:"kyoto-c3-a1",city:"kyoto",pk:0,ll:[135.84667,35.06000,135.88111,35.09333]},{id:"kyoto-c3-b1",url:"city-kyoto-v6.json.gz",part:"kyoto-c3-b1",city:"kyoto",pk:0,ll:[135.88111,35.06000,135.91556,35.09333]},{id:"kyoto-c3-a2",url:"city-kyoto-v6.json.gz",part:"kyoto-c3-a2",city:"kyoto",pk:0,ll:[135.84667,35.09333,135.88111,35.12667]},{id:"kyoto-c3-b2",url:"city-kyoto-v6.json.gz",part:"kyoto-c3-b2",city:"kyoto",pk:0,ll:[135.88111,35.09333,135.91556,35.12667]},{id:"kyoto-c3-a3",url:"city-kyoto-v6.json.gz",part:"kyoto-c3-a3",city:"kyoto",pk:0,ll:[135.84667,35.12667,135.88111,35.16000]},{id:"kyoto-c3-b3",url:"city-kyoto-v6.json.gz",part:"kyoto-c3-b3",city:"kyoto",pk:0,ll:[135.88111,35.12667,135.91556,35.16000]},{id:"kyoto-c1-c1",url:"city-kyoto-v6.json.gz",part:"kyoto-c1-c1",city:"kyoto",pk:0,ll:[135.91556,34.86000,135.95000,34.89333]},{id:"kyoto-c1-c2",url:"city-kyoto-v6.json.gz",part:"kyoto-c1-c2",city:"kyoto",pk:0,ll:[135.91556,34.89333,135.95000,34.92667]},{id:"kyoto-c1-c3",url:"city-kyoto-v6.json.gz",part:"kyoto-c1-c3",city:"kyoto",pk:0,ll:[135.91556,34.92667,135.95000,34.96000]},{id:"kyoto-c2-c1",url:"city-kyoto-v6.json.gz",part:"kyoto-c2-c1",city:"kyoto",pk:0,ll:[135.91556,34.96000,135.95000,34.99333]},{id:"kyoto-c2-c2",url:"city-kyoto-v6.json.gz",part:"kyoto-c2-c2",city:"kyoto",pk:0,ll:[135.91556,34.99333,135.95000,35.02667]},{id:"kyoto-c2-c3",url:"city-kyoto-v6.json.gz",part:"kyoto-c2-c3",city:"kyoto",pk:0,ll:[135.91556,35.02667,135.95000,35.06000]},{id:"kyoto-c3-c1",url:"city-kyoto-v6.json.gz",part:"kyoto-c3-c1",city:"kyoto",pk:0,ll:[135.91556,35.06000,135.95000,35.09333]},{id:"kyoto-c3-c2",url:"city-kyoto-v6.json.gz",part:"kyoto-c3-c2",city:"kyoto",pk:0,ll:[135.91556,35.09333,135.95000,35.12667]},{id:"kyoto-c3-c3",url:"city-kyoto-v6.json.gz",part:"kyoto-c3-c3",city:"kyoto",pk:0,ll:[135.91556,35.12667,135.95000,35.16000]}];
 for(const t of CITY_TILES){const a=P(t.ll[0],t.ll[3]),b=P(t.ll[2],t.ll[1]);t.wb=[a[0],a[1],b[0],b[1]];t.st=0;t.cid=t.city||t.id}
 /* a city split into tiles (Kyoto) fades only at the outer edge of the whole city, never between its tiles */
 for(const t of CITY_TILES){const g=CITY_TILES.filter(u=>u.cid===t.cid);t.ob=[Math.min(...g.map(u=>u.wb[0])),Math.min(...g.map(u=>u.wb[1])),Math.max(...g.map(u=>u.wb[2])),Math.max(...g.map(u=>u.wb[3]))]}
@@ -2129,9 +2129,10 @@ void main(){vec2 p=aP*(1./128.);int ci=int(aC+.5),cp=int(aCp+.5);vC=ci;vCp=cp;vT
    /* up close, the whole city is flat ground (streets, rivers, parks, paddies) and dots show only in its wild zones:
       forests and hills of at least ~5 km² (the size of Higashiyama), right up to where their green starts. The ground
       is drawn over the dots, so a dot at the edge of a zone is cut off exactly at the green's edge. Zooming out, the
-      ground fades and the dots take over everywhere again. */
+      ground fades and the dots take over everywhere again. The sharpest level is read too, so a road's
+      dot-free corridor isn't averaged away at coarser dot spacings: no dot stands on a forest road. */
    if(uWon>.5){vec2 wu=(w.xy-uWB.xy)/(uWB.zw-uWB.xy);float inb=step(0.,wu.x)*step(wu.x,1.)*step(0.,wu.y)*step(wu.y,1.),
-     wv=inb>.5?textureLod(uWild,wu,max(log2(max(uSP/(.25*exp2(Ld))/uWl,1.)),0.)).r:1.,gs=inb*uCA,wk=smoothstep(.35,.6,wv);
+     wv=inb>.5?min(textureLod(uWild,wu,max(log2(max(uSP/(.25*exp2(Ld))/uWl,1.)),0.)).r,textureLod(uWild,wu,0.).r+.25):1.,gs=inb*uCA,wk=smoothstep(.35,.6,wv);
     cv*=1.-wk*uCA;if(uGp<.5)al*=mix(1.,wk,gs);else al*=1.-gs;rg=max(rg,gs*(1.-wk));}}
   else if(ce>0.){bool cov=false;for(int i=0;i<24;i++){if(i>=uCN)break;vec4 b=uCT[i];if(w.x>=b.x&&w.x<=b.z&&w.y>=b.y&&w.y<=b.w){cov=true;break;}}if(cov)cv=smoothstep(.05,.6,ce);}
   /* zoomed out, the dots over a 3D city take the colour of the city itself seen from far off: its own street-level
@@ -2374,7 +2375,7 @@ const GL={gl:null,lost:false,
   if(this.skip!=="dots")pass(this.pDot3,2);CITYL.glow(gl,m);gl.disable(gl.DEPTH_TEST);gl.depthMask(true);gl.bindVertexArray(null)}};
 /* ================= city detail: 3D buildings =================
    A city is a set of tiles (Akasaka: one file, city-akasaka-v2.json; the Kyoto area: 79 tiles of about 3 x 3.5 km
-   in one gzip file, city-kyoto-v5.json.gz), fetched the first time you come near and then kept by the service worker.
+   in one gzip file, city-kyoto-v6.json.gz), fetched the first time you come near and then kept by the service worker.
    A tiled city fades only at its outer edge, and the dots give way under every loaded tile. Kyoto adds floating box
    pieces (pagodas, gates, halls, the torii, Kyoto Tower), far-detail blocks (cityLod*), lanterns and river streaks. Each tile holds the real OpenStreetMap buildings: the near-rectangles (about 4 in 5)
    as rotated boxes sharing one box shape (36 bytes each on the GPU), the rest with their true outlines; landmark
@@ -2391,12 +2392,8 @@ const GL={gl:null,lost:false,
    A quality governor (cityGov) watches the frame time while the map moves and trims detail to hold 60 fps. */
 /* the sun: from the south-south-west, about 36° up (a clear November midday in Kyoto). Map y points south. */
 const CITY_SUN_DIR=(()=>{const v=[-.32,.72,.62],l=Math.hypot(...v);return v.map(x=>x/l)})();
-const CITY_SUN=`float sunVis(vec3 p,vec3 n){if(uShOn<.01)return 1.;vec4 l=uLVP*vec4(p+n*uShB,1.);vec3 q=l.xyz/l.w*.5+.5;
- float e=max(abs(q.x-.5),abs(q.y-.5));if(e>.5)return 1.;vec2 t=vec2(.5/2048.);q.z-=.0003;
- float s=texture(uSM,vec3(q.xy+vec2(-t.x,-t.y),q.z))+texture(uSM,vec3(q.xy+vec2(t.x,-t.y),q.z))+texture(uSM,vec3(q.xy+vec2(-t.x,t.y),q.z))+texture(uSM,vec3(q.xy+t,q.z));
- return mix(1.,s*.25,uShOn*(1.-smoothstep(.4,.5,e)));}
-vec3 cityLit(vec3 c,vec3 n,vec3 p,float ao){float d=max(dot(n,uSun),0.),sv=d>0.?sunVis(p,n):0.;
- return c*(mix(vec3(.37,.35,.32),vec3(.52,.57,.66),n.z*.5+.5)*ao+vec3(.98,.92,.83)*d*sv);}`;
+const CITY_SUN=`vec3 cityLit(vec3 c,vec3 n,vec3 p,float ao){float d=max(dot(n,uSun),0.);
+ return c*(mix(vec3(.37,.35,.32),vec3(.52,.57,.66),n.z*.5+.5)*ao+vec3(.98,.92,.83)*d);}`;
 const CITY_GLSL={
  bV:`#version 300 es
 layout(location=0) in vec3 aV;layout(location=1) in float aF;layout(location=2) in vec4 iA;layout(location=3) in vec4 iB;layout(location=4) in float iK;
@@ -2436,8 +2433,8 @@ void main(){float ed=min(min(aP.x-uBox.x,uBox.z-aP.x),min(aP.y-uBox.y,uBox.w-aP.
  vWp=vec3(aP.xy,aB.x*uZs+(aP.z>.5?H*rise:z0>0.?z0*rise:-40.)/uMpu);vec4 cp=uVP*vec4(vWp,1.);gl_Position=cp;vW=cp.w;
  vRoof=(aU.y==0.&&aU.z==0.)?1.:0.;vNW=vRoof>.5?vec3(0,0,1):vec3(aU.y,-aU.z,0.);vL=vec2(0.);vHx=vec2(0.);vN=aU.yz;vUV=vec2(aU.x,aP.z>.5?H:z0>0.?z0:-40.);vK=vec3(aB.y,kd,H);}`,
  bF:`#version 300 es
-precision highp float;precision highp sampler2DShadow;in vec2 vUV;in vec2 vN;flat in vec3 vK;in float vW;in float vRoof;in float vZ0;in vec3 vWp;in vec3 vNW;in vec2 vL;in vec2 vHx;out vec4 o;
-uniform vec3 uHz,uFog,uSun;uniform float uDet,uFar,uDay,uShOn,uShB;uniform sampler2DShadow uSM;uniform mat4 uLVP;
+precision highp float;in vec2 vUV;in vec2 vN;flat in vec3 vK;in float vW;in float vRoof;in float vZ0;in vec3 vWp;in vec3 vNW;in vec2 vL;in vec2 vHx;out vec4 o;
+uniform vec3 uHz,uFog,uSun;uniform float uDet,uFar,uDay;
 float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 ${CITY_SUN}
 /* daytime buildings: storeys at their real height with windows and sills, a darker shopfront on bigger buildings,
@@ -2508,13 +2505,11 @@ void main(){float seed=vK.x,kind=vK.y,H=vK.z;vec3 c;
    c=wall+(inside?mix(mix(dim,lc*.9,lf)*area*(1.25+2.2*uFar),mix(dim,lc,lit)*cov,lod):vec3(0.));
    if(vUV.y<3.2&&vUV.y>0.&&kind<1.5)c+=step(.55,h21(vec2(floor(vUV.x/6.),seed)))*vec3(.55,.42,.24)*(1.-vUV.y/3.4)*.7;}}
  float fo=smoothstep(uFog.x,uFog.y,vW)*uFog.z;o=vec4(mix(c,uHz,fo),1.);}`,
- sF:`#version 300 es
-precision mediump float;out vec4 o;void main(){o=vec4(1.);}`,
  gV:`#version 300 es
 layout(location=0) in vec3 aP;layout(location=1) in vec2 aT;uniform mat4 uVP;uniform float uZs,uMpu;out vec2 vT;out vec2 vWp;out float vW;out float vZ;
 void main(){vT=aT;vWp=aP.xy;vZ=aP.z*uZs+(.6+1.2*uZs)/uMpu;vec4 cp=uVP*vec4(aP.xy,vZ,1.);gl_Position=cp;vW=cp.w;}   /* lifted a little more with the terrain exaggeration, so the coarser terrain mesh never pokes through */`,
  gF:`#version 300 es
-precision highp float;precision highp sampler2DShadow;in vec2 vT;in vec2 vWp;in float vW;in float vZ;out vec4 o;uniform sampler2D uTex,uCM;uniform float uA,uRiv,uDay,uShOn,uShB;uniform int uCMode;uniform vec4 uBox,uCMB;uniform vec3 uHz,uFog,uSun;uniform sampler2DShadow uSM;uniform mat4 uLVP;
+precision highp float;in vec2 vT;in vec2 vWp;in float vW;in float vZ;out vec4 o;uniform sampler2D uTex,uCM;uniform float uA,uRiv,uDay;uniform int uCMode;uniform vec4 uBox,uCMB;uniform vec3 uHz,uFog,uSun;
 ${CITY_SUN}
 float g21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 /* rice paddies (the ground picture's farm colour): plots about 30 x 60 m with raised paths (bunds) between them; in early
@@ -2534,10 +2529,40 @@ void main(){float ed=min(min(vWp.x-uBox.x,uBox.z-vWp.x),min(vWp.y-uBox.y,uBox.w-
  float fm=smoothstep(.015,.045,t.r-t.b);   /* paddies: the only ground colour with more red than blue */
  if(uDay>.5){float w=smoothstep(.08,.13,t.b-t.r),gr=smoothstep(-.015,.02,t.g-t.b)*(1.-w)*(1.-fm),rd=smoothstep(.062,.082,t.r)*(1.-gr)*(1.-w)*(1.-fm);
   c=mix(vec3(.42,.415,.445),vec3(.55,.545,.57),rd);c=mix(c,vec3(.2,.28,.16),gr);c=mix(c,vec3(.16,.23,.24),w);c*=.93+.14*g21(floor(lp/3.));
-  if(fm>.01)c=mix(c,paddy(lp,true),fm);
-  if(uShOn>.01)c*=mix(vec3(.6,.64,.73),vec3(1.),sunVis(vec3(vWp,vZ),vec3(0,0,1)));}   /* building shadows on the street */
+  if(fm>.01)c=mix(c,paddy(lp,true),fm);}
  else{c=t*1.05;c=mix(c,vec3(dot(c,vec3(.3,.45,.25))),.55);if(fm>.01)c=mix(c,paddy(lp,false),fm);
   if(uRiv>0.&&t.b>.103&&t.b>t.r*2.8){float rp=lp.y*.9+sin(lp.x*.35)*2.,fw=fwidth(rp);c+=uRiv*(vec3(.005,.012,.022)*sin(rp)*(1.-smoothstep(.4,1.6,fw))+vec3(.012,.02,.032));}}
+ c=mix(c,uHz,smoothstep(uFog.x,uFog.y,vW)*uFog.z);o=vec4(c*a,a);}`,
+ /* the major streets' surface up close: asphalt with lane lines, kerbs and sidewalks. Each strip knows its cross
+    section (vR: across in m, left of travel positive; along in m; distance to the nearest junction, negative inside one;
+    half width. vQ: left walk, right walk, lanes, forward lanes. vF: flags 1 one-way, 2 motorway, 4 yellow centre line,
+    8 no centre line). Fades back into the plain street of the ground picture as it gets too small to read. */
+ dV:`#version 300 es
+layout(location=0) in vec3 aP;layout(location=1) in vec4 aR;layout(location=2) in vec4 aQ;layout(location=3) in float aF;uniform mat4 uVP;uniform float uZs,uMpu;
+out vec2 vWp;out float vW;out vec4 vR;out vec4 vQ;flat out float vF;
+void main(){vWp=aP.xy;vR=aR;vQ=aQ;vF=aF;vec4 cp=uVP*vec4(aP.xy,aP.z*uZs+(.72+1.2*uZs)/uMpu,1.);gl_Position=cp;vW=cp.w;}`,
+ dF:`#version 300 es
+precision highp float;in vec2 vWp;in float vW;in vec4 vR;in vec4 vQ;flat in float vF;out vec4 o;uniform float uA,uDay;uniform vec4 uBox;uniform vec3 uHz,uFog;
+float g21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float bnd(float x,float a,float b,float f){return clamp(min(x-a,b-x)/f+.5,0.,1.)*clamp((b-a)/f,0.,1.);}   /* share of the pixel inside [a,b] */
+void main(){float ed=min(min(vWp.x-uBox.x,uBox.z-vWp.x),min(vWp.y-uBox.y,uBox.w-vWp.y)),a=uA*smoothstep(0.,.004,ed);
+ float u=vR.x,s=vR.y,jd=vR.z,hw=vR.w,fu=max(fwidth(u),1e-3),fs=max(fwidth(s),1e-3),det=1.-smoothstep(1.,2.4,fu);
+ a*=det*bnd(u,-hw,hw,fu);if(a<=.003)discard;
+ int fl=int(vF+.5);float sL=vQ.x,sR=vQ.y,n=max(vQ.z,1.),nf=vQ.w,cl=hw-sL,cr=-hw+sR,jn=smoothstep(-.6,.6,jd);
+ vec2 lp=(vWp-uBox.xy)*1111.95;float nz=.93+.14*g21(floor(lp/3.));
+ vec3 st,as,wk,kb,wh,ye;
+ if(uDay>.5){st=vec3(.55,.545,.57)*nz;as=vec3(.44,.44,.46)*(.96+.08*g21(floor(lp/1.1)));wk=vec3(.62,.61,.6)*nz;kb=vec3(.75,.75,.73);wh=vec3(.9,.9,.88);ye=vec3(.88,.7,.27);}
+ else{vec3 t=vec3(22.,23.,31.)/255.*1.05;st=mix(t,vec3(dot(t,vec3(.3,.45,.25))),.55);as=st*.85;wk=st*1.25;kb=st*1.75;wh=vec3(.2,.2,.205);ye=vec3(.2,.16,.07);}
+ vec3 c=as;
+ c=mix(c,wk,max(sL>0.?bnd(u,cl,hw+1.,fu):0.,sR>0.?bnd(u,-hw-1.,cr,fu):0.)*jn);   /* sidewalks, broken at junctions */
+ c=mix(c,kb,max(sL>0.?bnd(u,cl,cl+.22,fu):0.,sR>0.?bnd(u,cr-.22,cr,fu):0.)*jn);   /* kerbs */
+ float mk=(1.-smoothstep(.45,1.1,fu))*smoothstep(.3,1.8,jd);
+ if(mk>0.){float l0=cl-.5,r0=cr+.5,lw=(l0-r0)/n,dsh=bnd(mod(s,10.),0.,5.,fs),m=bnd(u,l0-.15,l0,fu)+bnd(u,r0,r0+.15,fu),my=0.;   /* edge lines */
+  for(int i=1;i<8;i++){float fi=float(i);if(fi>=n)break;float x=l0-fi*lw;
+   if((fl&1)==0&&abs(fi-nf)<.5){if((fl&8)==0){float cc=bnd(u,x-.08,x+.08,fu);if((fl&4)!=0)my+=cc;else m+=cc;}}   /* centre line */
+   else m+=bnd(u,x-.07,x+.07,fu)*dsh;}   /* lane lines: 5 m dashes, 5 m gaps */
+  c=mix(c,wh,clamp(m,0.,1.)*mk);c=mix(c,ye,clamp(my,0.,1.)*mk);}
+ c=mix(st,c,smoothstep(0.,.5,det));
  c=mix(c,uHz,smoothstep(uFog.x,uFog.y,vW)*uFog.z);o=vec4(c*a,a);}`,
  pV:`#version 300 es
 layout(location=0) in vec4 aP;layout(location=1) in vec3 aS;uniform mat4 uVP;uniform float uZs,uMpu,uPS,uA,uDpr,uDm,uLan,uRiv,uKeep,uDay;uniform vec4 uBox;
@@ -2673,7 +2698,7 @@ const CITYL={progs:null,drawn:false,fpsEl:null,fpsT:0,
   try{const sh=(ty,s)=>{const o=gl.createShader(ty);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o};
     const pr=(v,f)=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,v));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,f));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));
       const u={},n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);for(let i=0;i<n;i++){const a=gl.getActiveUniform(p,i);u[a.name]=gl.getUniformLocation(p,a.name)}return{p,u}};
-    const G=CITY_GLSL;this.progs={b:pr(G.bV,G.bF),l:pr(G.lV,G.bF),g:pr(G.gV,G.gF),p:pr(G.pV,G.pF),r:pr(G.rV,G.bF),sb:pr(G.bV,G.sF),sl:pr(G.lV,G.sF),sr:pr(G.rV,G.sF)};
+    const G=CITY_GLSL;this.progs={b:pr(G.bV,G.bF),l:pr(G.lV,G.bF),g:pr(G.gV,G.gF),p:pr(G.pV,G.pF),r:pr(G.rV,G.bF),d:pr(G.dV,G.dF)};
     /* the shared house roof: two slopes and two ends (see rV) */
     {const R=[],P=(x,y,t,f)=>R.push(x,y,t,f),Q=(a,b,c,d,f)=>{for(const q of[a,b,c,a,c,d])P(q[0],q[1],q[2],f)};
      Q([-1,-1,0],[1,-1,0],[1,0,1],[-1,0,1],0);Q([1,1,0],[-1,1,0],[-1,0,1],[1,0,1],1);
@@ -2684,7 +2709,7 @@ const CITYL={progs:null,drawn:false,fpsEl:null,fpsT:0,
     quad([1,-1,0],[1,1,0],[1,1,1],[1,-1,1],0);quad([-1,1,0],[-1,-1,0],[-1,-1,1],[-1,1,1],1);quad([1,1,0],[-1,1,0],[-1,1,1],[1,1,1],2);
     quad([-1,-1,0],[1,-1,0],[1,-1,1],[-1,-1,1],3);quad([-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1],4);
     this.boxBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,this.boxBuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);
-    if(!this.hooked){this.hooked=true;GLC.addEventListener("webglcontextrestored",()=>{CITYL.progs=null;CITYL.wt=null;CITYL.nChunks=0;if(CITYL.nt)for(const k in CITYL.nt){CITYL.nt[k].tex=null;CITYL.nt[k].hmt=null}CITYL.nHi=0;CITYL.cq=[];CITYL.sh=null;CITYL.shD=null;if(CITYL.cm)for(const k in CITYL.cm){const c=CITYL.cm[k];c.tex=null;CITYL.maskTex(c);if(c.wsrc){c.wtex=null;CITYL.wildTex(c)}}for(const t of CITY_TILES)if(t.st===3)t.st=t.data?2:0})}
+    if(!this.hooked){this.hooked=true;GLC.addEventListener("webglcontextrestored",()=>{CITYL.progs=null;CITYL.wt=null;CITYL.nChunks=0;if(CITYL.nt)for(const k in CITYL.nt){CITYL.nt[k].tex=null;CITYL.nt[k].hmt=null}CITYL.nHi=0;CITYL.cq=[];if(CITYL.cm)for(const k in CITYL.cm){const c=CITYL.cm[k];c.tex=null;CITYL.maskTex(c);if(c.wsrc){c.wtex=null;CITYL.wildTex(c)}}for(const t of CITY_TILES)if(t.st===3)t.st=t.data?2:0})}
     return true}catch(e){console.warn("city layer off:",e);SET.city=false;return false}},
  build(gl,t){if(!t.sub&&!t.ntDone){t.ntDone=true;cityNightAdd(t,t.data)}if(t.data.lazy&&!t.sub)return cityBuildLazy(gl,t);const d=t.data,K=COSL*SCALE,wx=x=>(x/d.kx+d.lon0-129)*K,wy=y=>(46-(y/d.ky+d.lat0))*SCALE,MX=d.kx/K,MY=d.ky/SCALE;
   let sd=987654321;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
@@ -2771,14 +2796,11 @@ const CITYL={progs:null,drawn:false,fpsEl:null,fpsT:0,
  solid(gl,m,VP,FG,HZ){this.drawn=false;if(!cityOn())return;if(m.D*M_PER_U<150000)this.want(m);
   for(const t of CITY_TILES)if(t.st===2&&GQ8&&this.init(gl)){try{t.g=this.build(gl,t);t.st=3;if(t.data.lod)t.data=null}catch(e){console.warn(e);t.st=-1;t.retry=Date.now()+6e5}
     if(CITY_TILES.some(u=>u.st===2))invalidate();break}
-  const Pg=this.progs;if(!Pg)return;let any=false;cityChunkWork(gl);cityNightWork(gl);cityShadow(gl,m,this);
-  const SH=this.sh,shOn=SH&&SH.on||0;
+  const Pg=this.progs;if(!Pg)return;let any=false;cityChunkWork(gl);cityNightWork(gl);
   const set=(P,t)=>{const u=P.u;gl.useProgram(P.p);gl.uniformMatrix4fv(u.uVP,false,VP);if(u.uZs)gl.uniform1f(u.uZs,m.zs);if(u.uMpu)gl.uniform1f(u.uMpu,M_PER_U);
     if(u.uBox)gl.uniform4f(u.uBox,t.ob[0],t.ob[1],t.ob[2],t.ob[3]);if(u.uRise)gl.uniform1f(u.uRise,1);if(u.uA)gl.uniform1f(u.uA,1);if(u.uKeep)gl.uniform1f(u.uKeep,CK.bf);if(u.uDm)gl.uniform1f(u.uDm,CK.dm);if(u.uFar)gl.uniform1f(u.uFar,cs01((CK.dm-3000)/20000));if(u.uHz)gl.uniform3f(u.uHz,HZ[0],HZ[1],HZ[2]);
     if(u.uFog)gl.uniform3f(u.uFog,FG[0],FG[1],FG[2]);if(u.uDet)gl.uniform1f(u.uDet,CK.q>1?1:CK.q>0?.5:.3);if(u.uM)gl.uniform2f(u.uM,t.g.MX,t.g.MY);if(u.uPS)gl.uniform1f(u.uPS,m.F*DPR);if(u.uDpr)gl.uniform1f(u.uDpr,DPR);if(u.uRiv)gl.uniform1f(u.uRiv,t.g.riv&&SET.river!==false?1:0);if(u.uDay)gl.uniform1f(u.uDay,DAY()?1:0);
-    /* the shadow sampler always has unit 2 to itself (a shadow sampler sharing a unit with a colour texture stops the draw) */
-    if(u.uSM){if(u.uSun)gl.uniform3fv(u.uSun,CITY_SUN_DIR);gl.uniform1f(u.uShOn,shOn);gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,SH&&SH.tex||cityShDummy(gl));gl.uniform1i(u.uSM,2);gl.activeTexture(gl.TEXTURE0);
-      if(shOn){gl.uniformMatrix4fv(u.uLVP,false,SH.lvp);gl.uniform1f(u.uShB,SH.bias)}}};
+    if(u.uSun)gl.uniform3fv(u.uSun,CITY_SUN_DIR)};
   gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
   for(const t of CITY_TILES){if(t.st!==3)continue;const b=t.wb,g=t.g;if(!boxIn(m,b[0],b[1],-.1,b[2],b[3],(g.hmax+60)/M_PER_U+.4))continue;any=true;
     if(g.lazy)cityHiGround(gl,m,t,g);
@@ -2788,7 +2810,8 @@ const CITYL={progs:null,drawn:false,fpsEl:null,fpsT:0,
       {const cm=this.cm&&this.cm[t.cid],on=cm&&cm.tex?1:0;gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,on?cm.tex:this.white(gl));gl.uniform1i(Pg.g.u.uCM,1);gl.activeTexture(gl.TEXTURE0);
        gl.uniform1i(Pg.g.u.uCMode,on);if(on)gl.uniform4f(Pg.g.u.uCMB,cm.box[0],cm.box[1],cm.box[2],cm.box[3])}
 
-      gl.bindVertexArray(g.gv);gl.drawElements(gl.TRIANGLES,g.gn,gl.UNSIGNED_SHORT,0)}
+      gl.bindVertexArray(g.gv);gl.drawElements(gl.TRIANGLES,g.gn,gl.UNSIGNED_SHORT,0);
+      if(g.dk&&CK.dm<5500&&CK.q>0&&boxDist(m,b[0],b[1],0,b[2],b[3],.01)*M_PER_U<4500)cityDeckDraw(gl,t,g,set,Pg)}   /* lanes and sidewalks: only tiles near enough to show them */
     if(CK.bf<=0)continue;   /* far enough that every building has sunk away: nothing more to draw (or build) here */
     if(g.lazy){cityLazyDraw(gl,m,t,g,set,Pg);gl.bindVertexArray(g.lm);gl.drawArrays(gl.TRIANGLES,0,g.lmN);
       if(CK.q>0&&CK.dm<9000){set(Pg.p,t);gl.bindVertexArray(g.trees.v);gl.drawArrays(gl.POINTS,0,g.trees.n)}continue}
@@ -2807,44 +2830,6 @@ const CITYL={progs:null,drawn:false,fpsEl:null,fpsT:0,
   gl.uniformMatrix4fv(u.uVP,false,this.vp);gl.uniform1f(u.uZs,m.zs);gl.uniform1f(u.uMpu,M_PER_U);gl.uniform1f(u.uA,1);gl.uniform1f(u.uLan,SET.lantern!==false?1:0);gl.uniform1f(u.uRiv,SET.river!==false?1:0);gl.uniform1f(u.uDm,CK.dm);gl.uniform1f(u.uPS,m.F*DPR);gl.uniform1f(u.uDpr,DPR);gl.uniform1f(u.uKeep,CK.bf);if(u.uDay)gl.uniform1f(u.uDay,DAY()?1:0);
   for(const t of CITY_TILES){if(t.st!==3)continue;gl.uniform4f(u.uBox,t.ob[0],t.ob[1],t.ob[2],t.ob[3]);gl.bindVertexArray(t.g.glow.v);gl.drawArrays(gl.POINTS,0,t.g.glow.n)}
   gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.disable(gl.DEPTH_TEST);gl.bindVertexArray(null)}};
-/* sun shadows, kept cheap: the sun never moves, so one 2048² shadow map around the view is drawn only when the view
-   has moved a fifth of its width, zoomed by half again, or new buildings came in (at most every 0.3 s), and never
-   while the far-off city is showing. It covers 0.7–4 km depending on zoom (0.35–2 m a texel) and fades out from 3 km
-   away. Only buildings cast shadows; buildings and the street-level ground receive them. Off at night, and whenever the
-   frame-rate governor drops the city's detail. */
-function cityShDummy(gl){if(CITYL.shD)return CITYL.shD;const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texStorage2D(gl.TEXTURE_2D,1,gl.DEPTH_COMPONENT24,1,1);
-  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);return CITYL.shD=t}
-function cityShadow(gl,m,C){const dm=CK.dm,on=DAY()&&CK.q>1&&SET.cityShadow!==false?1-cs01((dm-3000)/3500):0;
-  let S=C.sh;if(on<=.01){if(S)S.on=0;return}
-  if(!S){const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);gl.texStorage2D(gl.TEXTURE_2D,1,gl.DEPTH_COMPONENT24,2048,2048);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_COMPARE_FUNC,gl.LEQUAL);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-    const fb=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,tex,0);gl.drawBuffers([gl.NONE]);gl.readBuffer(gl.NONE);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
-    S=C.sh={tex,fb,cx:1e9,cy:1e9,side:0,t:0,on:0}}
-  const side=Math.min(4000,Math.max(700,dm*1.4))/M_PER_U,fl=Math.hypot(m.fx,m.fy)||1,cx=cam.x+m.fx/fl*side*.22,cy=cam.y+m.fy/fl*side*.22,now=performance.now();
-  const need=Math.hypot(cx-S.cx,cy-S.cy)>side*.2||side/S.side>1.5||S.side/side>1.5||(C.shDirty&&now-S.t>300);
-  if(need){S.cx=cx;S.cy=cy;S.side=side;S.t=now;C.shDirty=false;
-    const D=CITY_SUN_DIR,R=12,cz=gh(cx,cy)*m.zs,e=[cx+D[0]*R,cy+D[1]*R,cz+D[2]*R],h=side/2;
-    /* light view: looking down the sun ray at the centre; map axes are left-handed, which an ortho view does not mind */
-    const z=D,up=Math.abs(z[2])>.99?[0,1,0]:[0,0,1],xx=[up[1]*z[2]-up[2]*z[1],up[2]*z[0]-up[0]*z[2],up[0]*z[1]-up[1]*z[0]],xl=Math.hypot(...xx),x=xx.map(v=>v/xl),y=[z[1]*x[2]-z[2]*x[1],z[2]*x[0]-z[0]*x[2],z[0]*x[1]-z[1]*x[0]];
-    const dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],V=[x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dt(x,e),-dt(y,e),-dt(z,e),1],n=.5,f=2*R,
-      Pm=[1/h,0,0,0,0,1/h,0,0,0,0,-2/(f-n),0,0,0,-(f+n)/(f-n),1],lvp=new Float32Array(16);
-    for(let i=0;i<4;i++)for(let j=0;j<4;j++){let s2=0;for(let k=0;k<4;k++)s2+=Pm[k*4+j]*V[i*4+k];lvp[i*4+j]=s2}
-    S.lvp=lvp;S.bias=side/2048*1.6;
-    const prevFB=gl.getParameter(gl.FRAMEBUFFER_BINDING),vp=gl.getParameter(gl.VIEWPORT);
-    gl.bindFramebuffer(gl.FRAMEBUFFER,S.fb);gl.viewport(0,0,2048,2048);gl.clear(gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.depthMask(true);gl.colorMask(false,false,false,false);
-    gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(2,4);
-    const Pg=C.progs,use=(P,t)=>{const u=P.u;gl.useProgram(P.p);gl.uniformMatrix4fv(u.uVP,false,lvp);gl.uniform1f(u.uZs,m.zs);gl.uniform1f(u.uMpu,M_PER_U);gl.uniform4f(u.uBox,t.ob[0],t.ob[1],t.ob[2],t.ob[3]);
-      if(u.uRise)gl.uniform1f(u.uRise,1);if(u.uKeep)gl.uniform1f(u.uKeep,CK.bf);if(u.uM)gl.uniform2f(u.uM,t.g.MX,t.g.MY)},
-      x0=cx-h*1.3,x1=cx+h*1.3,y0=cy-h*1.3,y1=cy+h*1.3,hit=c=>!(c.x1<x0||c.x0>x1||c.y1<y0||c.y0>y1);
-    for(const t of CITY_TILES){if(t.st!==3||!t.g||!t.g.lazy)continue;const g=t.g,b=t.wb;if(b[2]<x0||b[0]>x1||b[3]<y0||b[1]>y1)continue;
-      use(Pg.sb,t);for(const c of g.ck)if(c.on&&c.bn&&hit(c)){gl.bindVertexArray(c.bv);gl.drawArraysInstanced(gl.TRIANGLES,0,30,c.bn)}
-      gl.bindVertexArray(g.vao);gl.bindBuffer(gl.ARRAY_BUFFER,g.ibuf);for(const c of g.chunks){if(!hit(c))continue;const o=c.off*36;gl.vertexAttribPointer(2,4,gl.FLOAT,false,36,o);gl.vertexAttribPointer(3,4,gl.FLOAT,false,36,o+16);gl.vertexAttribPointer(4,1,gl.FLOAT,false,36,o+32);gl.drawArraysInstanced(gl.TRIANGLES,0,30,c.n)}
-      use(Pg.sr,t);for(const c of g.ck)if(c.on&&c.rn&&hit(c)){gl.bindVertexArray(c.rv);gl.drawArraysInstanced(gl.TRIANGLES,0,18,c.rn)}
-      use(Pg.sl,t);for(const c of g.ck)if(c.on&&c.pn&&hit(c)){gl.bindVertexArray(c.pv);gl.drawArrays(gl.TRIANGLES,0,c.pn)}}
-    gl.disable(gl.POLYGON_OFFSET_FILL);gl.colorMask(true,true,true,true);gl.bindVertexArray(null);gl.bindFramebuffer(gl.FRAMEBUFFER,prevFB);gl.viewport(vp[0],vp[1],vp[2],vp[3])}
-  S.on=on}
 /* big-area tiles (the Kyoto area, marked lazy): the tile's landmarks, lights, trees, labels and a small ground are built
    at once, and every ~550 m chunk gets its far-detail blocks. A chunk's real buildings are built only when it is near
    enough to need them (a few each frame, nearest first; the blocks stand in meanwhile) and let go again once it has
@@ -2861,11 +2846,39 @@ function cityH(code,A,minw,H,sd){const kind=code%10;if(kind>=3||code>=10)return 
   const fh=kind===2?3.6:3.05,cap=A>1500?60:Math.max(2,Math.floor((minw*(kind===2?2.4:1.5)+fh)/fh));return Math.min(Math.max(1,Math.round(H/fh)),cap)*fh+.6}
 /* houses with a tiled pitched roof (gable when long, hipped when squarish) */
 const cityRoofed=(code,hw,hd,H)=>code<10&&code%10===0&&H<10.5&&4*hw*hd<320&&Math.min(hw,hd)>1.2;
+/* the major streets' lanes and sidewalks: strips laid on the city ground (d.rk from the city file), each vertex lifted
+   to the ground mesh's own height there (the same 48 x 60 grid), cut every 8 m so they follow it. Drawn only up close. */
+function cityDeckBuild(gl,g,d,wx,wy){const R=d.rk,e=d.ext.map(v=>v/10),NX=48,NY=60,Z=new Float32Array((NX+1)*(NY+1));
+  for(let j=0;j<=NY;j++)for(let i=0;i<=NX;i++){const xm=e[0]+(e[2]-e[0])*i/NX,ym=e[1]+(e[3]-e[1])*j/NY;Z[j*(NX+1)+i]=gh(wx(xm),wy(ym))}
+  const zAt=(xm,ym)=>{const fx=clamp((xm-e[0])/(e[2]-e[0])*NX,0,NX-1e-6),fy=clamp((ym-e[1])/(e[3]-e[1])*NY,0,NY-1e-6),i=Math.floor(fx),j=Math.floor(fy),tx=fx-i,ty=fy-j,a=j*(NX+1)+i,
+    z00=Z[a],z10=Z[a+1],z01=Z[a+NX+1],z11=Z[a+NX+2];return tx+ty<=1?z00+tx*(z10-z00)+ty*(z01-z00):z11+(1-tx)*(z01-z11)+(1-ty)*(z10-z11)};
+  const V=[],I=[];let o=0;
+  while(o<R.length){const np=R[o],hw=R[o+1]/10,sL=R[o+2]/10,sR=R[o+3]/10,n=R[o+4],nf=R[o+5],fl=R[o+6];let s=R[o+7]/10;const p=o+8;o=p+np*3;
+    const P=[];for(let k=0;k<np;k++){const x=R[p+k*3]/10,y=R[p+k*3+1]/10,jd=R[p+k*3+2]/10;
+      if(P.length){const q=P[P.length-1],m=Math.ceil(Math.hypot(x-q[0],y-q[1])/8);for(let i=1;i<m;i++){const f=i/m;P.push([q[0]+(x-q[0])*f,q[1]+(y-q[1])*f,q[2]+(jd-q[2])*f])}}
+      P.push([x,y,jd])}
+    if(P.length<2)continue;const v0=V.length/12,W=hw+.6;
+    for(let k=0;k<P.length;k++){const a=P[Math.max(k-1,0)],b=P[k],c=P[Math.min(k+1,P.length-1)];
+      let ax=b[0]-a[0],ay=b[1]-a[1],cx=c[0]-b[0],cy=c[1]-b[1];const la=Math.hypot(ax,ay),lc=Math.hypot(cx,cy);
+      if(la<1e-6){ax=cx;ay=cy}else if(lc<1e-6){cx=ax;cy=ay}const l1=Math.hypot(ax,ay)||1,l2=Math.hypot(cx,cy)||1;ax/=l1;ay/=l1;cx/=l2;cy/=l2;
+      let tx=ax+cx,ty=ay+cy;const tl=Math.hypot(tx,ty);if(tl<1e-6){tx=cx;ty=cy}else{tx/=tl;ty/=tl}
+      const nx=-ty,ny=tx,mi=W/Math.max(nx*-ay+ny*ax,.5);   /* mitred, at most twice as wide on sharp bends */
+      if(k)s+=Math.hypot(b[0]-P[k-1][0],b[1]-P[k-1][1]);
+      for(const sg of[1,-1]){const xm=b[0]+nx*mi*sg,ym=b[1]+ny*mi*sg;V.push(wx(xm),wy(ym),zAt(xm,ym),sg*W,s,b[2],hw,sL,sR,n,nf,fl)}
+      if(k){const v=v0+k*2;I.push(v-2,v-1,v,v-1,v+1,v)}}}
+  if(!I.length)return;
+  const va=gl.createVertexArray();gl.bindVertexArray(va);const vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(V),gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,48,0);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,4,gl.FLOAT,false,48,12);
+  gl.enableVertexAttribArray(2);gl.vertexAttribPointer(2,4,gl.FLOAT,false,48,28);gl.enableVertexAttribArray(3);gl.vertexAttribPointer(3,1,gl.FLOAT,false,48,44);
+  const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(I),gl.STATIC_DRAW);gl.bindVertexArray(null);
+  g.dk={v:va,n:I.length}}
+function cityDeckDraw(gl,t,g,set,Pg){set(Pg.d,t);gl.uniform1f(Pg.d.u.uA,DAY()?cs01(CK.cf/.1):CK.cf);gl.depthMask(false);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(-2,-4);
+  gl.bindVertexArray(g.dk.v);gl.drawElements(gl.TRIANGLES,g.dk.n,gl.UNSIGNED_INT,0);gl.disable(gl.POLYGON_OFFSET_FILL);gl.depthMask(CK.cf>.99)}
 function cityBuildLazy(gl,t){const d=t.data,K=COSL*SCALE,wx=x=>(x/d.kx+d.lon0-129)*K,wy=y=>(46-(y/d.ky+d.lat0))*SCALE,MX=d.kx/K,MY=d.ky/SCALE,B=d.box,b=t.wb;
   /* landmark pieces (kind 3+) are built now with everything small; the ordinary buildings wait for their chunk */
   const lb=[];for(let o=0;o<B.length;o+=7)if(B[o+6]%10>=3)for(let k=0;k<7;k++)lb.push(B[o+k]);
   const g=CITYL.build(gl,{wb:t.wb,sub:1,data:Object.assign({},d,{box:lb,poly:[],lod:0,ground:d.glo||d.ground})});
-  g.lazy=true;g.src=d;g.wx=wx;g.wy=wy;g.hiSrc=d.ground;g.ck=[];g.nb=0;
+  g.lazy=true;g.src=d;g.wx=wx;g.wy=wy;g.hiSrc=d.ground;g.ck=[];g.nb=0;if(d.rk)try{cityDeckBuild(gl,g,d,wx,wy)}catch(e){console.warn('city streets:',e)}
   const NX=g.NX,NY=g.NY,cell=(x,y)=>clamp(Math.floor((y-b[1])/(b[3]-b[1])*NY),0,NY-1)*NX+clamp(Math.floor((x-b[0])/(b[2]-b[0])*NX),0,NX-1);
   for(let k=0;k<NX*NY;k++)g.ck.push({bi:[],pi:[],x0:1e9,y0:1e9,x1:-1e9,y1:-1e9,b0:1e9,b1:-1e9,h:0,on:false,last:0});
   const grow=(c,x,y,r,base,h)=>{if(x-r<c.x0)c.x0=x-r;if(x+r>c.x1)c.x1=x+r;if(y-r<c.y0)c.y0=y-r;if(y+r>c.y1)c.y1=y+r;if(base<c.b0)c.b0=base;if(base>c.b1)c.b1=base;if(h>c.h)c.h=h};
@@ -2905,7 +2918,7 @@ function cityChunkBuild(gl,t,g,key){const c=g.ck[key],d=g.src,B=d.box,wx=g.wx,wy
     c.pv=gl.createVertexArray();gl.bindVertexArray(c.pv);c.pb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,c.pb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(A),gl.STATIC_DRAW);
     gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,40,0);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,4,gl.FLOAT,false,40,12);
     gl.enableVertexAttribArray(2);gl.vertexAttribPointer(2,3,gl.FLOAT,false,40,28);gl.bindVertexArray(null);c.pn=A.length/10}
-  c.on=true;c.last=performance.now();CITYL.nChunks=(CITYL.nChunks||0)+1;CITYL.shDirty=true}
+  c.on=true;c.last=performance.now();CITYL.nChunks=(CITYL.nChunks||0)+1}
 function cityChunkFree(gl,c){if(!c.on)return;if(c.bb){gl.deleteBuffer(c.bb);gl.deleteVertexArray(c.bv)}if(c.pb){gl.deleteBuffer(c.pb);gl.deleteVertexArray(c.pv)}
   if(c.rb){gl.deleteBuffer(c.rb);gl.deleteVertexArray(c.rv)}c.rb=c.rv=null;c.rn=0;
   c.bb=c.bv=c.pb=c.pv=null;c.bn=c.pn=0;c.on=false;CITYL.nChunks--}
